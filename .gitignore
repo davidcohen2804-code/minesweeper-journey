@@ -1,0 +1,4 @@
+# test screenshots
+/test/out/
+__pycache__/
+*.pyc

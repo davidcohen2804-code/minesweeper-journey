@@ -1,0 +1,40 @@
+import asyncio, sys
+from playwright.async_api import async_playwright
+OUT = '/home/claude/minesweeper/test/out'
+async def main():
+    W,H = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (390, 844)
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=user-gesture-required'])
+        ctx = await b.new_context(viewport={'width':W,'height':H}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        page = await ctx.new_page(); errs = []
+        page.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)))
+        await page.route('https://www.gstatic.com/**', lambda r: r.abort())
+        await page.goto('http://localhost:8765/index.html')
+        await page.wait_for_selector('#jld-tap:not([hidden])', timeout=15000)
+        await page.tap('#jld-tap', force=True); await page.wait_for_timeout(1400)
+        shot = lambda n: page.screenshot(path=f'{OUT}/h{W}_{n}.png')
+        await shot('01_onboard')
+        await page.tap('#jo-go'); await page.wait_for_timeout(900); await shot('02_signup')
+        await page.fill('#ja-name', 'David'); await page.tap('#jr-pop [data-a=guest]'); await page.wait_for_timeout(1800)
+        await shot('03_home_reward')
+        await page.evaluate("document.querySelector('#jr-pop [data-a=claim]') && document.querySelector('#jr-pop [data-a=claim]').click()"); await page.wait_for_timeout(1500)
+        await shot('04_home')
+        await page.evaluate("() => { const s = window.__msw.JOURNEY.state; s.PR.coins = 2000; for (let i = 1; i <= 15; i++) s.PR.s[i] = 3; }")
+        await page.tap('#jnav [data-t=hero]'); await page.wait_for_timeout(900); await shot('05_bag_heroes')
+        await page.tap('#jr-pop [data-tab=styles]'); await page.wait_for_timeout(900); await shot('06_bag_styles')
+        await page.tap('#jr-pop [data-k="style:ivy:royal"]'); await page.wait_for_timeout(900)
+        await page.tap('#jr-pop [data-tab=items]'); await page.wait_for_timeout(700)
+        await page.tap('#jr-pop [data-k="item:aura_gold"]'); await page.wait_for_timeout(500)
+        await page.tap('#jr-pop [data-k="item:crown"]'); await page.wait_for_timeout(500)
+        await page.tap('#jr-pop [data-k="item:buddy"]'); await page.wait_for_timeout(900); await shot('07_bag_items')
+        await page.tap('#jr-pop [data-a=x]'); await page.wait_for_timeout(1000); await shot('08_home_styled')
+        J = 'window.__msw.JOURNEY._t'
+        await page.evaluate(f'{J}.startLevel(9)'); await page.wait_for_timeout(500)
+        await page.evaluate("document.querySelector('#jr-pop [data-a=go]').click()"); await page.wait_for_timeout(600)
+        await page.evaluate(f"() => {{ const J = window.__msw.JOURNEY; const B = J.state.G.B; J._t.openAt(B.onIdx[Math.floor(B.onIdx.length/2)]); }}"); await page.wait_for_timeout(300)
+        await page.evaluate(f"{J}.heroReact('combo')"); await page.wait_for_timeout(330); await shot('09_game_attack')
+        await page.wait_for_timeout(700); await shot('10_game_after')
+        await page.evaluate(f"{J}.heroReact('boom')"); await page.wait_for_timeout(250); await shot('11_game_hurt')
+        print('ERRORS', errs[:8])
+        await b.close()
+asyncio.run(main())

@@ -1,0 +1,20 @@
+{
+  "name": "Minesweeper Journey",
+  "short_name": "Minesweeper",
+  "description": "A bright, juicy Minesweeper adventure: 40 levels, power-ups, gems, a daily challenge, and classic, turns and online modes.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#22095e",
+  "theme_color": "#3a1790",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

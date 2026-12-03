@@ -1,0 +1,25 @@
+@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(fonts/lilita-one.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-500.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-600.woff2) format('woff2')}
+:root{color-scheme:light;--ink:#2d1b5c;--mut:#5f4f8f;--pur:#6b2fd6;--line:#e4daff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,#6b3be0 0,#4a1fb0 260px,#f4efff 260px);color:var(--ink);font:500 16px/1.6 Fredoka,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+header{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 4px 22px;color:#fff}
+header a.back{display:inline-flex;align-items:center;gap:6px;color:#fff3c2;font-weight:600;text-decoration:none;margin-bottom:14px}
+h1{margin:0;font:400 clamp(32px,8vw,44px)/1.1 'Lilita One',Fredoka,sans-serif;letter-spacing:.5px;text-shadow:0 3px 0 #2a0c74;text-wrap:balance}
+header p{margin:8px 0 0;color:#e8dcff;font-weight:600}
+main{max-width:760px;margin:0 auto;background:#fff;border-radius:24px;border:3px solid #fff;box-shadow:0 8px 0 #c9b6ff,0 18px 36px rgba(40,10,110,.18);padding:clamp(18px,5vw,36px)}
+h2{font:400 22px/1.25 'Lilita One',Fredoka,sans-serif;color:var(--pur);margin:28px 0 8px;letter-spacing:.3px}
+h2:first-child{margin-top:0}
+p,li{max-width:68ch}
+ul{padding-left:22px}
+li{margin:4px 0}
+.box{background:#f7f2ff;border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.mut{color:var(--mut)}
+a{color:var(--pur);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--pur);font-weight:600}
+.tw{overflow-x:auto}
+footer{max-width:760px;margin:18px auto 0;text-align:center;color:var(--mut);font-size:14px}
