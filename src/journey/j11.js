@@ -11,7 +11,7 @@ const SPECIES = {
 };
 const AK = .8, HERO_H = 128, WALK = 340, WORLD_R = 2100, CAM_Y = .64;
 const ADV = {on: false, raf: 0, cv: null, g: null, W: 0, H: 0, dpr: 1, z: 1, t: 0, last: 0, img: {}, ready: null, map: null,
-  hero: null, mons: [], fx: [], petals: [], storms: [], strikes: [], balls: [], rings: [], nums: [], cam: {x: 0, y: 0}, tap: {id: null}, joy: {id: null, on: false, dx: 0, dy: 0}, mark: null, keys: {}, aim: null, ts: 1, dark: 0, rt: 0, meteors: [], fields: [], shake: null, spin: null, hold0: null, book: 1, b2cd: [0, 0, 0], b2max: [30, 18, 40], bch: 3, brech: [], beacons: [], stars: [], barrage: null, ult: null, boss: null, stage: 1, kills: 0, need: 25, parts: [], decals: [], flashes: [], flies: [], stop: 0, focus: [], sk: [0, 0, 0], vig: null, intro: 0, flw: null};
+  hero: null, mons: [], fx: [], petals: [], storms: [], strikes: [], balls: [], rings: [], nums: [], cam: {x: 0, y: 0}, tap: {id: null}, joy: {id: null, on: false, dx: 0, dy: 0}, mark: null, keys: {}, aim: null, ts: 1, dark: 0, rt: 0, meteors: [], fields: [], shake: null, spin: null, hold0: null, book: 1, b2cd: [0, 0, 0], b2max: [30, 18, 40], bch: 3, brech: [], beacons: [], stars: [], barrage: null, ult: null, boss: null, stage: 1, kills: 0, need: 25, parts: [], decals: [], flashes: [], flies: [], stop: 0, focus: [], trauma: 0, zp: 0, zpHold: 0, buzzT: -9, sk: [0, 0, 0], vig: null, intro: 0, flw: null};
 /* Sakura's three skills: 1 a pink circle of lightning, 2 a pink plasma orb (tap = small, hold = charge a big one), 3 flower trails that catch monsters and pull them in */
 const SKCD = [3.2, .35, 7, 9];
 /* skill book 2: 1 = star beacon (3 charges, each recharges in 30 s), 2 = star barrage, ult = star rain */
@@ -134,11 +134,11 @@ function advOpen(){
     qs('#ja-load').hidden = true;
     ADV.map = ADV.map || advMap(); ADV.mons = advMonsters(ADV.map);
     ADV.hero = {x: 0, y: 40, ax: 0, ay: 1, dir: 1, moving: false, mag: 0, cast: -9, charge: null, hp: 1, tgt: null};
-    ADV.cam = {x: 0, y: 40}; ADV.fx = []; ADV.storms = []; ADV.strikes = []; ADV.balls = []; ADV.rings = []; ADV.nums = []; ADV.mark = null; ADV.tap.id = null; ADV.meteors = []; ADV.fields = []; ADV.aim = null; ADV.ts = 1; ADV.dark = 0; ADV.shake = null; ADV.spin = null; ADV.hold0 = null; advJoyRest();
+    ADV.cam = {x: 0, y: 40}; ADV.fx = []; ADV.storms = []; ADV.strikes = []; ADV.balls = []; ADV.rings = []; ADV.nums = []; ADV.mark = null; ADV.tap.id = null; ADV.meteors = []; ADV.fields = []; ADV.aim = null; ADV.ts = 1; ADV.dark = 0; ADV.spin = null; ADV.hold0 = null; advJoyRest();
     ADV.b2cd = [0, 0, 0]; ADV.bch = 3; ADV.brech = []; ADV.beacons = []; ADV.stars = []; ADV.barrage = null; ADV.ult = null; ADV.boss = null; ADV.stage = 1; ADV.kills = 0; ADV.need = advNeed(1);
     ADV.book = 0; advBookSet(1); advBossUI(); qs('#ja-cut-img').src = 'img/adv_sakura_cut.webp';
     ADV.sk = [0, 0, 0, 0]; ADV.skMax = SKCD.slice(); ADV.t = 0; ADV.last = performance.now();
-    ADV.parts = []; ADV.decals = []; ADV.flashes = []; ADV.stop = 0; ADV.flies = []; for (let i = 0; i < 8; i++) ADV.flies.push(advFly(true));
+    ADV.parts = []; ADV.decals = []; ADV.flashes = []; ADV.stop = 0; ADV.trauma = 0; ADV.zp = 0; ADV.zpHold = 0; ADV.flies = []; for (let i = 0; i < 8; i++) ADV.flies.push(advFly(true));
     for (let i = 0; i < 40; i++){ const a = Math.random() * TAU, r = 60 + Math.random() * 520; advPart('petal', Math.cos(a) * r, 40 + Math.sin(a) * r * .8, 0, 0, 0, 0, {rest: true, restT: -Math.random() * 4, stay: 7 + Math.random() * 6}); }
     qs('#ja-pic').src = portrait('sakura'); advResize(); ADV.on = true; [0, 1, 2, 3].forEach(advSkUI);
     cancelAnimationFrame(ADV.raf); const loop = (now) => { if (!ADV.on) return; ADV.raf = requestAnimationFrame(loop); advFrame(now); }; ADV.raf = requestAnimationFrame(loop);
@@ -171,6 +171,7 @@ function advFrame(now){
   const cut = ADV.ult && ADV.ult.phase === 'cut';
   ADV.ts += ((ADV.aim ? .2 : cut ? .12 : 1) - ADV.ts) * Math.min(1, rdt * (cut ? 14 : 9));
   ADV.dark += ((ADV.aim ? 1 : cut ? .4 : 0) - ADV.dark) * Math.min(1, rdt * 8);
+  ADV.trauma = Math.max(0, ADV.trauma - rdt * 1.6); ADV.zp += (Math.max(ADV.zpHold, 0) - ADV.zp) * Math.min(1, rdt * (ADV.zp > ADV.zpHold ? 7 : 3)); ADV.zpHold = 0;
   const dt = ADV.rt < ADV.stop ? 0 : rdt * ADV.ts * (ADV.tm || 1); ADV.t += dt;
   advStep(dt); advDraw();
 }
@@ -193,7 +194,9 @@ function advStep(dt){
   } else h.moving = false;
   ADV.cam.x += (h.x - ADV.cam.x) * Math.min(1, dt * 6); ADV.cam.y += (h.y - ADV.cam.y) * Math.min(1, dt * 6);
   for (let k = 0; k < 4; k++) if (ADV.sk[k] > 0){ ADV.sk[k] = Math.max(0, ADV.sk[k] - dt); advSkUI(k); }
-  if (h.charge){ const k = Math.min(1, (t - h.charge.t0) / 1.2); qs('#ja-sk1').style.setProperty('--ch', (k * 360).toFixed(1) + 'deg'); if (k >= 1 && !h.charge.full){ h.charge.full = true; qs('#ja-sk1').classList.add('full'); aInit(); snd('star', 2); } }
+  if (h.charge){ const k = Math.min(1, (t - h.charge.t0) / 1.2); qs('#ja-sk1').style.setProperty('--ch', (k * 360).toFixed(1) + 'deg'); ADV.zpHold = Math.max(ADV.zpHold, .025 * k);
+    if (Math.random() < dt * (14 + 26 * k)){ const w = advWand(), a = Math.random() * TAU, r = 70 + Math.random() * 60; ADV.fx.push({k: 'suck', x: w.x, y: w.y, hz: w.hz, a, r, t0: t, d: .32}); }
+    if (k >= 1 && !h.charge.full){ h.charge.full = true; qs('#ja-sk1').classList.add('full'); const w = advWand(); ADV.fx.push({k: 'ring', x: w.x, y: w.y, hz: w.hz, t0: t, d: .35, r: 70}); advBuzz(20); aInit(); snd('star', 2); } }
   advStorms(dt); advBalls(dt); advRings(dt); advMeteors(dt); advSpinStep(dt); advHoldStep(); advB2Step(dt);
   /* monsters */
   for (const m of ADV.mons){
@@ -242,7 +245,9 @@ function advDamage(m, dmg, fx, fy, push){
   m.hp -= v; m.hit = t; m.shown = t; if (!m.pull) { m.seen = t; m.st = 'watch'; }
   if (!m.boss){ const dx = m.x - fx, dy = m.y - fy, d = Math.hypot(dx, dy) || 1; m.kx += dx / d * (push || 120); m.ky += dy / d * (push || 120); if ((push || 0) >= 150 && !(m.hz > 20)) m.vz = Math.min(560, 160 + push * 1.3); }
   if (t - m.stackT > .55) m.stack = 0; m.stackT = t;
-  ADV.nums.push({x: m.x + (Math.random() - .5) * 14, y: m.y, h: S.h, v, crit, t0: t, row: m.stack++});
+  ADV.nums.push({x: m.x + (Math.random() - .5) * 14, y: m.y, h: S.h, v, crit, t0: t, row: m.stack++, dx: (Math.random() - .5) * 18});
+  if (t - (m.hfx || -9) > .07){ m.hfx = t; ADV.fx.push({k: 'hitfx', x: m.x, y: m.y, hz: (m.hz || 0) + S.h * .45, t0: t, d: crit ? .2 : .13, rot: Math.random() * 6, s: crit ? 1.5 : 1, crit}); }
+  if (crit && !m.boss) advShakeAdd(.03);
   if (m.boss){ advBossUI(); if (m.hp <= 0) advBossDie(m); return; }
   if (m.hp <= 0){ m.dead = t; m.respawn = t + 7 + Math.random() * 3; m.pull = 0; if (m.minion) m.gone = true; advKill(m);
     for (let i = 0; i < 18; i++){ const a = Math.random() * TAU, sp = 60 + Math.random() * 160; ADV.fx.push({k: 'spark', x: m.x, y: m.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .6 - 60, col: i % 3 ? S.col : 'w', t0: t, d: .55 + Math.random() * .35, s: 10 + Math.random() * 12, hz: S.h * .45}); }
@@ -288,7 +293,8 @@ function advSpin(){
   h.tgt = null; if (ADV.mark && !ADV.mark.end) ADV.mark.end = t;
   ADV.sk[0] = ADV.skMax[0] = SPIN_CD; advSkUI(0); h.cast = t;
   const b = qs('#ja-sk0'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-  aInit(); snd('ult');
+  advCastFx('#ff6fc4'); ADV.fx.push({k: 'shock', x: h.x, y: h.y, r: 300, t0: t, d: .45}); ADV.flashes.push({x: h.x, y: h.y, r: 260, t0: t, d: .4});
+  advShakeAdd(.3); advPunch(.045); advBuzz(30); aInit(); snd('ult');
 }
 function advSpinStep(dt){
   const S = ADV.spin; if (!S) return; const t = ADV.t, h = ADV.hero, age = t - S.t0, u = Math.min(1, age / 1.3);
@@ -296,7 +302,7 @@ function advSpinStep(dt){
   const rot = age * TAU * SPIN_REV;
   for (const m of ADV.mons){ if (m.dead) continue; const dx = m.x - h.x, dy = m.y - h.y, d = Math.hypot(dx, dy);
     const mr = advRad(m);
-    if (!S.hit.has(m) && d - mr <= S.R + 20){ S.hit.add(m); advDamage(m, 70 + Math.random() * 25, h.x, h.y, 260); continue; }
+    if (!S.hit.has(m) && d - mr <= S.R + 20){ if (!S.hit.size){ advStopFor(.04); advShakeAdd(.15); } S.hit.add(m); advDamage(m, 70 + Math.random() * 25, h.x, h.y, 260); continue; }
     if (d - mr > S.R) continue;
     const ang = Math.atan2(dy, dx);
     for (let i = 0; i < SPIN_ARMS; i++){ let da = ang - (rot + i * TAU / SPIN_ARMS - d / 240); da = ((da % TAU) + TAU) % TAU; if (da > Math.PI) da -= TAU;
@@ -304,7 +310,7 @@ function advSpinStep(dt){
   if (Math.random() < dt * 40){ const a = Math.random() * TAU, rr = S.R * (.3 + Math.random() * .7); ADV.fx.push({k: 'spark', x: h.x + Math.cos(a) * rr, y: h.y + Math.sin(a) * rr, vx: Math.cos(a) * 80, vy: -40, col: Math.random() < .6 ? 'pink' : 'w', t0: t, d: .35, s: 10 + Math.random() * 8, hz: 8}); }
   advGust(h.x, h.y, S.R + 30, 90, S.R - 60);
   if (t >= S.next){ S.next += .25; aInit(); snd('atk_bolt'); }
-  if (age > S.d) ADV.spin = null;
+  if (age > S.d){ ADV.spin = null; ADV.fx.push({k: 'shock', x: h.x, y: h.y, r: 200, t0: t, d: .35}); }
 }
 /* the arms start at her body and curl outward along the ground */
 function advSpinArm(R, X0, Y0, SX, SY, h, z, a, rad){
@@ -340,18 +346,21 @@ function advDrawSpinAir(g, SX, SY, z, t){
 /* ---------- skill 1: a pink circle where lightning rains down ---------- */
 function advStorm(){
   const h = ADV.hero, t = ADV.t, cx = h.x + h.ax * 210, cy = h.y + h.ay * 210;
-  ADV.storms.push({x: cx, y: cy, r: 190, t0: t, d: 1.5, next: t + .12, n: 0, max: 26, seed: (Math.random() * 1e6) | 0});
-  h.cast = t; aInit(); snd('special');
+  ADV.storms.push({x: cx, y: cy, r: 190, t0: t, d: 1.5, next: t + .22, n: 0, max: 26, seed: (Math.random() * 1e6) | 0});
+  h.cast = t; advCastFx('#ff6fc4'); const w = advWand(); ADV.fx.push({k: 'upbolt', x: w.x, y: w.y, hz: w.hz, t0: t, d: .28, seed: (Math.random() * 1e6) | 0});
+  advShakeAdd(.12); advBuzz(14); aInit(); snd('special');
 }
 function advStorms(dt){
   const t = ADV.t;
   for (let i = ADV.storms.length - 1; i >= 0; i--){ const s = ADV.storms[i];
     while (t >= s.next && s.n < s.max){ s.n++; s.next += .035 + Math.random() * .05;
       const a = Math.random() * TAU, rr = s.r * Math.sqrt(Math.random()) * (Math.random() < .25 ? 1.22 : .95);
-      ADV.strikes.push({x: s.x + Math.cos(a) * rr, y: s.y + Math.sin(a) * rr, t0: t, life: .19 + Math.random() * .09, seed: (Math.random() * 1e6) | 0, sx: (Math.random() - .5) * 110, hit: false, st: s, snd: s.n % 3 === 1}); }
+      const fin = s.n === s.max; ADV.strikes.push({x: fin ? s.x : s.x + Math.cos(a) * rr, y: fin ? s.y : s.y + Math.sin(a) * rr, t0: t + (fin ? .12 : 0), life: fin ? .42 : .19 + Math.random() * .09, seed: (Math.random() * 1e6) | 0, sx: fin ? 0 : (Math.random() - .5) * 110, hit: false, st: s, snd: s.n % 3 === 1, big: fin}); }
     if (t > s.t0 + s.d + .4) ADV.storms.splice(i, 1); }
   for (let i = ADV.strikes.length - 1; i >= 0; i--){ const k = ADV.strikes[i];
-    if (!k.hit && t - k.t0 > .04){ k.hit = true; advHitArea(k.x, k.y, 80, 30 + Math.random() * 16, 90); advImpact(k.x, k.y, .2, {d: 2.6});
+    if (!k.hit && t - k.t0 > .04){ k.hit = true;
+      if (k.big){ advHitArea(k.x, k.y, 150, 70 + Math.random() * 20, 230); advImpact(k.x, k.y, .9, {d: 5}); advShakeAdd(.42); advPunch(.035); advStopFor(.06); advBuzz(40); ADV.fx.push({k: 'shock', x: k.x, y: k.y, r: 260, t0: t, d: .5}); aInit(); snd('ult_hit'); snd('boom'); }
+      else { advHitArea(k.x, k.y, 80, 30 + Math.random() * 16, 90); advImpact(k.x, k.y, .2, {d: 2.6}); advShakeAdd(.035); }
       for (let q = 0; q < 6; q++){ const b = Math.random() * TAU, v = 60 + Math.random() * 120; ADV.fx.push({k: 'spark', x: k.x, y: k.y, vx: Math.cos(b) * v, vy: Math.sin(b) * v * .5 - 60, col: q % 2 ? 'pink' : 'w', t0: t, d: .28 + Math.random() * .25, s: 8 + Math.random() * 8, hz: 4}); }
       if (k.snd){ aInit(); snd('atk_bolt'); } }
     if (t - k.t0 > k.life) ADV.strikes.splice(i, 1); }
@@ -370,7 +379,11 @@ function advChargeEnd(){
   const w = advWand(), big = held > .22, rng = advRange(h.ax, h.ay);
   ADV.balls.push({x: w.x, y: w.y, vx: h.ax * (big ? 480 : 700), vy: h.ay * (big ? 480 : 700), r: big ? 24 + 30 * k : 13, dmg: big ? 50 + 120 * k : 26, big, k: big ? k : 0, dist: 0, max: rng, t0: t, hz: w.hz});
   ADV.sk[1] = ADV.skMax[1] = big ? 1.1 : SKCD[1]; advSkUI(1); h.cast = t;
-  aInit(); snd(big ? 'atk_bolt' : 'atk_magic');
+  /* recoil: she is pushed back a little, a flash leaves the wand */
+  const kb = big ? 14 + 16 * k : 6, nx = h.x - h.ax * kb, ny = h.y - h.ay * kb; if (Math.hypot(nx, ny) < WORLD_R - 40){ h.x = nx; h.y = ny; }
+  ADV.fx.push({k: 'muzzle', x: w.x, y: w.y, hz: w.hz, a: Math.atan2(h.ay * AK, h.ax), t0: t, d: big ? .18 : .12, s: big ? 1 + k : .6});
+  advShakeAdd(big ? .14 + .14 * k : .05); advPunch(big ? .02 + .02 * k : 0); advBuzz(big ? 22 : 10);
+  aInit(); snd(big ? 'atk_bolt' : 'atk_magic'); if (big && k > .9) snd('special');
 }
 function advBalls(dt){
   const t = ADV.t;
@@ -383,7 +396,8 @@ function advBalls(dt){
     ADV.balls.splice(i, 1);
     const R = b.big ? 100 + 90 * b.k : 40, fx = b.x - b.vx * .04, fy = b.y - b.vy * .04;
     if (first) advDamage(first, b.dmg, fx, fy, b.big ? 230 : 150);
-    advImpact(b.x, b.y, b.big ? .5 + .5 * b.k : .22, {nodecal: !b.big}); if (b.big) ADV.stop = ADV.rt + .05;
+    if (first && !b.big) advStopFor(.022);
+    advImpact(b.x, b.y, b.big ? .5 + .5 * b.k : .22, {nodecal: !b.big}); if (b.big){ advStopFor(.05 + .03 * b.k); advShakeAdd(.25 + .25 * b.k); advPunch(.02 + .025 * b.k); advBuzz(30); }
     if (b.big) advHitArea(b.x, b.y, R, 35 + 70 * b.k, 200, new Set(first ? [first] : []));
     ADV.fx.push({k: 'boom', x: b.x, y: b.y, r: R, t0: t, d: b.big ? .6 : .35, hz: b.hz, big: b.big});
     for (let q = 0; q < (b.big ? 26 : 9); q++){ const a = Math.random() * TAU, v = 60 + Math.random() * (b.big ? 240 : 120); ADV.fx.push({k: 'spark', x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6, col: q % 3 ? 'pink' : 'w', t0: t, d: .4 + Math.random() * .3, s: 9 + Math.random() * 10, hz: b.hz}); }
@@ -407,8 +421,10 @@ function advFloat(){ return 10 + Math.sin(ADV.t * 2.1) * 6; }
 /* ---------- skill 3: flower trails run out across the meadow, hit monsters and pull them to Sakura ---------- */
 function advBloom(){
   const h = ADV.hero, t = ADV.t;
-  ADV.rings.push({x: h.x, y: h.y, t0: t, R: 0, last: 0, max: 1000, dur: 1.35, pts: [], hit: new Set()});
-  h.cast = t; aInit(); snd('special');
+  ADV.rings.push({x: h.x, y: h.y, t0: t, R: 0, last: 0, max: 1000, dur: 1.35, pts: [], hit: new Set(), first: false});
+  h.cast = t; advCastFx('#7be07a');
+  for (let i = 0; i < 22; i++){ const a = Math.random() * TAU, v = 120 + Math.random() * 200; advPart(i % 4 ? 'petal' : 'leaf', h.x, h.y, 40, Math.cos(a) * v, Math.sin(a) * v * .8, 160 + Math.random() * 200); }
+  ADV.fx.push({k: 'shock', x: h.x, y: h.y, r: 220, t0: t, d: .4}); advShakeAdd(.12); advPunch(.02); advBuzz(14); aInit(); snd('special');
 }
 function advRings(dt){
   const t = ADV.t;
@@ -422,7 +438,7 @@ function advRings(dt){
       rg.last = rr; }
     let caught = 0;
     for (const m of ADV.mons){ if (m.dead || rg.hit.has(m)) continue; if (Math.hypot(m.x - rg.x, m.y - rg.y) <= rg.R + 24 + advRad(m)){ rg.hit.add(m); advDamage(m, 22, rg.x, rg.y, 30); if (!m.dead && !m.boss){ m.pull = t; m.kx = m.ky = 0; caught++; } } }
-    if (caught){ aInit(); snd('pop', 9); }
+    if (caught){ aInit(); snd('pop', 9); if (!rg.first){ rg.first = true; advStopFor(.03); advShakeAdd(.08); } }
     if (u < 1) advGust(rg.x, rg.y, rg.R + 30, 70, rg.R - 70);
     if (u < 1) for (let q = 0; q < 4; q++){ const a = Math.random() * TAU; ADV.fx.push({k: 'petal', x: rg.x + Math.cos(a) * rg.R, y: rg.y + Math.sin(a) * rg.R, vx: Math.cos(a) * 140, vy: Math.sin(a) * 140, t0: t, d: .8, rot: Math.random() * 6}); }
     if (rg.pts.length > 300 && Math.random() < .1) rg.pts = rg.pts.filter(p => t - p.t0 < 1.7);
@@ -450,7 +466,7 @@ function advDrop(){
   const t = ADV.t; ADV.meteors.push({x: a.x, y: a.y, t0: t, d: .55, sx: (Math.random() < .5 ? -1 : 1) * (140 + Math.random() * 60), r: 175});
   ADV.sk[3] = ADV.skMax[3] = SKCD[3]; advSkUI(3); ADV.hero.cast = t;
   const b = qs('#ja-sk3'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-  aInit(); snd('ult');
+  advCastFx('#5cc1ff'); advShakeAdd(.1); advBuzz(16); aInit(); snd('ult');
 }
 function advMeteorPos(m, k){ const e = k * k; return {x: m.x + m.sx * (1 - e), hz: 900 * (1 - e)}; }
 function advMeteors(dt){
@@ -462,7 +478,7 @@ function advMeteors(dt){
     ADV.fx.push({k: 'boom', x: m.x, y: m.y, r: m.r * .95, t0: t, d: .9, hz: 0, big: true}, {k: 'shock', x: m.x, y: m.y, r: m.r * 1.4, t0: t, d: .6}, {k: 'shock', x: m.x, y: m.y, r: m.r * .9, t0: t + .08, d: .5}, {k: 'pillar', x: m.x, y: m.y, t0: t, d: .32});
     for (let q = 0; q < 34; q++){ const a = Math.random() * TAU, v = 90 + Math.random() * 320; ADV.fx.push({k: 'spark', x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .55 - 80, col: q % 3 ? 'pink' : 'w', t0: t, d: .45 + Math.random() * .4, s: 10 + Math.random() * 14, hz: 10}); }
     ADV.fields.push({x: m.x, y: m.y, r: m.r, t0: t, d: 3.4, next: t + .3, n: 0, seed: (Math.random() * 1e6) | 0});
-    ADV.shake = {t0: ADV.rt, d: .35, a: 7}; ADV.stop = ADV.rt + .07; advImpact(m.x, m.y, 1.6, {d: 8});
+    advShakeAdd(.5); advPunch(.06); advBuzz(45); ADV.stop = ADV.rt + .07; advImpact(m.x, m.y, 1.6, {d: 8});
     aInit(); snd('ult_hit');
   }
   /* the ground keeps crackling: every few tenths of a second it zaps whoever stands inside */
@@ -473,13 +489,14 @@ function advMeteors(dt){
       if (f.n % 3 === 1){ aInit(); snd('atk_bolt'); } }
     if (t > f.t0 + f.d + .5) ADV.fields.splice(i, 1); }
 }
-function advSkUI(k){ const b = qs('#ja-sk' + k); if (!b) return; const f = ADV.sk[k] / ((ADV.skMax && ADV.skMax[k]) || SKCD[k]); b.style.setProperty('--cd', (Math.min(1, f) * 360).toFixed(1) + 'deg'); b.classList.toggle('cool', f > 0); }
+function advSkUI(k){ const b = qs('#ja-sk' + k); if (!b) return; const f = ADV.sk[k] / ((ADV.skMax && ADV.skMax[k]) || SKCD[k]); b.style.setProperty('--cd', (Math.min(1, f) * 360).toFixed(1) + 'deg'); b.classList.toggle('cool', f > 0); advCdNum(b, ADV.sk[k], 'a' + k); }
 
 /* ---------- drawing ---------- */
 function advDraw(){
-  const g = ADV.g, W = ADV.W, H = ADV.H, z = ADV.z, t = ADV.t, dpr = ADV.dpr, cam = ADV.cam, M = ADV.map, IM = ADV.img;
+  const g = ADV.g, W = ADV.W, H = ADV.H, z = ADV.z * (1 + ADV.zp), t = ADV.t, dpr = ADV.dpr, cam = ADV.cam, M = ADV.map, IM = ADV.img;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  let ox = 0, oy = 0; if (ADV.shake){ const k = (ADV.rt - ADV.shake.t0) / ADV.shake.d; if (k >= 1) ADV.shake = null; else { const a = ADV.shake.a * (1 - k) * (1 - k); ox = (Math.random() - .5) * 2 * a; oy = (Math.random() - .5) * 2 * a; } }
+  /* camera shake that feels like weight: smooth, strongest right after the blow */
+  const tr = ADV.trauma * ADV.trauma * 15, rt = ADV.rt, ox = tr * (Math.sin(rt * 43) * .6 + Math.sin(rt * 71 + 1.3) * .4), oy = tr * (Math.sin(rt * 37 + 2.1) * .6 + Math.sin(rt * 83 + .4) * .4);
   const cx = W / 2 + ox, cy = H * CAM_Y + oy, SX = x => cx + (x - cam.x) * z, SY = y => cy + (y - cam.y) * z * AK;
   const x0 = cam.x - cx / z, x1 = cam.x + (W - cx) / z, y0 = cam.y - cy / (z * AK), y1 = cam.y + (H - cy) / (z * AK);
   g.fillStyle = '#5fae47'; g.fillRect(0, 0, W, H);
@@ -497,6 +514,7 @@ function advDraw(){
     g.strokeStyle = '#ff8fd0'; g.lineWidth = 6 * z; g.shadowColor = '#ff5fb0'; g.shadowBlur = 18; g.beginPath(); g.arc(0, 0, 196 * z, t * .3, t * .3 + TAU * .7); g.stroke(); g.restore(); }
   /* marks left on the ground, then skill decals: flower trails, the lightning circle */
   advDrawDecals(g, SX, SY, z, t);
+  advDrawGroundFx(g, SX, SY, z, t);
   advDrawRings(g, SX, SY, z, t);
   advDrawMark(g, SX, SY, z, t);
   for (const s of ADV.storms) advDrawStormGround(g, s, SX, SY, z, t);
@@ -523,7 +541,7 @@ function advDraw(){
   for (const b of ADV.beacons) items.push({y: b.y, fx: 'beacon', o: b});
   for (const k of ADV.strikes) items.push({y: k.y, fx: 'bolt', o: k});
   for (const m of ADV.meteors) items.push({y: m.y, fx: 'meteor', o: m});
-  if (ADV.ult) for (const d of ADV.ult.drops) if (t - d.t0 < d.fall) items.push({y: d.y, fx: 'drop', o: d});
+  if (ADV.ult) for (const d of ADV.ult.drops) if (t >= d.t0 && t - d.t0 < d.fall) items.push({y: d.y, fx: 'drop', o: d});
   items.sort((a, b) => a.y - b.y);
   for (const it of items){
     if (it.fx){ advFxShadow(g, it, SX, SY, z, t); continue; }
@@ -577,6 +595,21 @@ function advDraw(){
       g.fillStyle = gd; g.translate(X, Y); g.scale(1, .55); g.translate(-X, -Y); g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); g.restore(); }
     else if (f.k === 'shock'){ const X = SX(f.x), Y = SY(f.y), r = f.r * z * (.2 + .8 * Math.sqrt(k));
       g.save(); g.translate(X, Y); g.scale(1, AK); g.globalAlpha = 1 - k; g.strokeStyle = 'rgba(255,214,238,.9)'; g.lineWidth = 12 * z * (1 - k) + 1; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.strokeStyle = '#ff5fb8'; g.lineWidth = 3 * z + .5; g.stroke(); g.restore(); }
+    else if (f.k === 'upbolt'){ const X = SX(f.x), Y = SY(f.y) - f.hz * z, R = mulb((f.seed + Math.floor((t - f.t0) / .035) * 13) | 0);
+      advStrokeBolt(g, boltPts(R, X, Y, X + (R() - .5) * 40 * z, Y - 460 * z, 4, .35), z, 1 - k, .9); }
+    else if (f.k === 'suck'){ const q = (1 - k) * (1 - k), X = SX(f.x) + Math.cos(f.a) * f.r * z * q, Y = SY(f.y) - f.hz * z + Math.sin(f.a) * f.r * z * AK * q, r = (5 + 5 * k) * Math.max(.8, z / .37);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .4 + .6 * k; g.drawImage(GLW.pink, X - r * 2, Y - r * 2, r * 4, r * 4); g.restore(); }
+    else if (f.k === 'ring'){ const X = SX(f.x), Y = SY(f.y) - f.hz * z, r = f.r * z * (.2 + .8 * k) + 4;
+      g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#fff'; g.lineWidth = 3 * (1 - k) + 1; g.beginPath(); g.arc(X, Y, r, 0, TAU); g.stroke(); g.strokeStyle = '#ff6fc4'; g.lineWidth = 1.4; g.beginPath(); g.arc(X, Y, r * 1.08, 0, TAU); g.stroke(); g.restore(); }
+    else if (f.k === 'muzzle'){ const X = SX(f.x), Y = SY(f.y) - f.hz * z, r = (18 + 22 * f.s) * Math.max(.8, z / .37) * (.6 + .6 * k);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k; g.drawImage(GLW.pink, X - r, Y - r, r * 2, r * 2); g.drawImage(GLW.w, X - r * .45, Y - r * .45, r * .9, r * .9);
+      g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineWidth = 2; for (const d of [-.5, 0, .5]){ const a = f.a + d, l = r * (d ? .9 : 1.5); g.beginPath(); g.moveTo(X + Math.cos(a) * r * .3, Y + Math.sin(a) * r * .3); g.lineTo(X + Math.cos(a) * l, Y + Math.sin(a) * l); g.stroke(); } g.restore(); }
+    else if (f.k === 'wandflash'){ const X = SX(f.x), Y = SY(f.y) - f.hz * z, r = (10 + 16 * Math.sin(Math.min(1, k * 2) * Math.PI / 2)) * Math.max(.8, z / .37);
+      g.save(); g.globalAlpha = 1 - k; g.globalCompositeOperation = 'lighter'; g.drawImage(GLW.pink, X - r * 1.8, Y - r * 1.8, r * 3.6, r * 3.6); g.globalCompositeOperation = 'source-over'; g.translate(X, Y); g.rotate(k * 2); twinkle(g, 0, 0, r); g.fillStyle = '#fff'; g.fill(); g.restore(); }
+    else if (f.k === 'hitfx'){ const X = SX(f.x), Y = SY(f.y) - f.hz * z, r = 16 * f.s * Math.max(.85, z / .37) * (.7 + .8 * k);
+      g.save(); g.globalAlpha = 1 - k; g.translate(X, Y); g.rotate(f.rot); g.strokeStyle = f.crit ? '#ffd0ec' : '#fff'; g.lineCap = 'round'; g.lineWidth = 2.4;
+      for (let i = 0; i < 6; i++){ const a = i * TAU / 6; g.beginPath(); g.moveTo(Math.cos(a) * r * .45, Math.sin(a) * r * .45); g.lineTo(Math.cos(a) * r * 1.15, Math.sin(a) * r * 1.15); g.stroke(); }
+      twinkle(g, 0, 0, r * .7 * (1 - k * .5)); g.fillStyle = f.crit ? '#ff8fd3' : '#fff'; g.fill(); g.restore(); }
     else if (f.k === 'dust'){ const X = SX(f.x), Y = SY(f.y), r = f.r * z * (.5 + .9 * k);
       g.save(); g.globalAlpha = .55 * (1 - k); g.fillStyle = '#e8dcc4'; for (let q = 0; q < 4; q++){ const a = q * 1.7 + f.r; g.beginPath(); g.ellipse(X + Math.cos(a) * r * .9, Y + Math.sin(a) * r * .3 - k * 6 * z, r * .55, r * .32, 0, 0, TAU); g.fill(); } g.restore(); }
     else if (f.k === 'petal'){ const dt = t - f.t0, X = SX(f.x + f.vx * dt), Y = SY(f.y + f.vy * dt) - (14 + 40 * Math.sin(k * Math.PI)) * z;
@@ -588,6 +621,7 @@ function advDraw(){
   advDrawFlies(g, SX, SY, z, t);
   advDrawNums(g, SX, SY, z, t);
   if (ADV.vig) g.drawImage(ADV.vig, 0, 0, W, H);
+  for (const f of ADV.fx) if (f.k === 'screenflash'){ const k = (t - f.t0) / f.d; if (k >= 0 && k < 1){ g.fillStyle = `rgba(255,232,246,${.42 * (1 - k) * (1 - k)})`; g.fillRect(0, 0, W, H); } }
   if (ADV.dark > .01){ g.fillStyle = `rgba(14,0,34,${.4 * ADV.dark})`; g.fillRect(0, 0, W, H); }
   if (ADV.aim) advDrawAim(g, SX, SY, z);
 }
@@ -627,6 +661,10 @@ function advDrawAim(g, SX, SY, z){
   g.save(); g.rotate(rt * 1.6); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; for (let q = 0; q < 4; q++){ g.beginPath(); g.arc(0, 0, r * .8, q * TAU / 4, q * TAU / 4 + .9); g.stroke(); } g.restore();
   g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-12, 0); g.lineTo(12, 0); g.moveTo(0, -12); g.lineTo(0, 12); g.stroke();
   g.restore();
+  /* the orb already waits up in the sky above the spot */
+  const oy = Y - 330 * z - 8 * Math.sin(rt * 3), or = 26 * z + 6;
+  g.save(); const gb = g.createLinearGradient(X, oy, X, Y); gb.addColorStop(0, 'rgba(255,170,225,.5)'); gb.addColorStop(1, 'rgba(255,170,225,0)'); g.fillStyle = gb; g.fillRect(X - or * .25, oy, or * .5, Y - oy); g.restore();
+  advDrawOrb(g, X, oy, or, rt, .85);
 }
 function advDrawRings(g, SX, SY, z, t){
   if (!ADV.flw) return;
@@ -651,8 +689,10 @@ function advDrawStormGround(g, s, SX, SY, z, t){
   g.save(); g.translate(X, Y); g.scale(1, AK); g.globalAlpha = a;
   const gr = g.createRadialGradient(0, 0, r * .1, 0, 0, r); gr.addColorStop(0, `rgba(255,224,241,${.5 + .2 * fl})`); gr.addColorStop(.72, `rgba(255,176,218,${.46 + .18 * fl})`); gr.addColorStop(1, `rgba(255,120,196,${.66 + .2 * fl})`);
   g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
-  g.lineWidth = 6 * z; g.strokeStyle = '#ff4fa8'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
-  g.lineWidth = 2.2 * z; g.strokeStyle = '#fff'; g.beginPath(); g.arc(0, 0, r - 5 * z, 0, TAU); g.stroke();
+  const sw = Math.min(1, life / .2) * TAU, a0 = -Math.PI / 2;
+  g.lineWidth = 6 * z; g.strokeStyle = '#ff4fa8'; g.beginPath(); g.arc(0, 0, r, a0, a0 + sw); g.stroke();
+  g.lineWidth = 2.2 * z; g.strokeStyle = '#fff'; g.beginPath(); g.arc(0, 0, r - 5 * z, a0, a0 + sw); g.stroke();
+  if (life < .26){ const hx = Math.cos(a0 + sw) * r, hy = Math.sin(a0 + sw) * r, hr = 26 * z + 6; g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(GLW.w, hx - hr, hy - hr, hr * 2, hr * 2); g.restore(); }
   g.save(); g.rotate(t * 1.4); g.setLineDash([12 * z, 9 * z]); g.lineWidth = 2.4 * z; g.strokeStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(0, 0, r * .74, 0, TAU); g.stroke(); g.setLineDash([]);
   g.fillStyle = '#fff'; for (let q = 0; q < 6; q++){ const an = q / 6 * TAU; twinkle(g, Math.cos(an) * r * .74, Math.sin(an) * r * .74, 7 * z); g.fill(); } g.restore();
   g.save(); g.rotate(-t * .6); sakuraPath(g, r * .5); g.fillStyle = 'rgba(255,255,255,.28)'; g.fill(); g.strokeStyle = 'rgba(255,95,184,.85)'; g.lineWidth = 2.2 * z; g.stroke(); g.restore();
@@ -662,7 +702,7 @@ function advDrawStormGround(g, s, SX, SY, z, t){
 }
 function advDrawStrike(g, s, SX, SY, z, t){
   const age = t - s.t0; if (age < 0 || age > s.life) return;
-  const X = SX(s.x), Y = SY(s.y), top = Y - 560 * z, TX = X + s.sx * z;
+  const X = SX(s.x), Y = SY(s.y), top = Y - 560 * z, TX = X + s.sx * z, B = s.big ? 2.2 : 1;
   /* the main channel keeps its path (each re-strike lights the same channel); the side forks flicker */
   const R0 = mulb(s.seed | 0), Rf = mulb((s.seed + Math.floor(age / .035) * 7919) | 0);
   const lead = Math.min(1, age / .05);
@@ -678,7 +718,7 @@ function advDrawStrike(g, s, SX, SY, z, t){
     for (let q = 0; q < 3; q++){ const a = Rf() * TAU, L = (26 + Rf() * 40) * z; advStrokeBolt(g, boltPts(Rf, X, Y, X + Math.cos(a) * L, Y + Math.sin(a) * L * .45, 2, .55), z, .8 * I, .5); } }
   for (let b = 0; b < 3; b++){ const q0 = 4 + ((Rf() * 9) | 0); if (q0 >= vis.length - 1 || Rf() > .75) continue; const [px, py] = vis[q0], dir = Rf() < .5 ? -1 : 1;
     advStrokeBolt(g, boltPts(Rf, px, py, px + dir * (26 + Rf() * 60) * z, py + (40 + Rf() * 80) * z, 3, .5), z, .75 * I, .5, grad); }
-  advStrokeBolt(g, vis, z, I, 1, grad);
+  advStrokeBolt(g, vis, z, I, B, grad);
   if (lead >= 1 && age < .09){ g.save(); g.globalCompositeOperation = 'lighter'; const r = 16 * z; const gw = g.createRadialGradient(X, Y, 0, X, Y, r); gw.addColorStop(0, 'rgba(255,255,255,.95)'); gw.addColorStop(1, 'rgba(255,200,235,0)'); g.fillStyle = gw; g.translate(X, Y); g.scale(1, .6); g.translate(-X, -Y); g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); g.restore(); }
 }
 function advDrawOrb(g, X, Y, r, t, a){
@@ -697,8 +737,10 @@ function advDrawOrb(g, X, Y, r, t, a){
 }
 function advDrawNums(g, SX, SY, z, t){
   for (const n of ADV.nums){ const k = (t - n.t0) / 1.1; if (k < 0 || k > 1) continue;
-    const X = SX(n.x), Y = SY(n.y) - n.h * z - 10 * z - n.row * 28 * Math.max(z, .78) - k * 30 * Math.max(z, .78), s = (n.crit ? 40 : 31) * Math.max(z, .78) * (k < .12 ? .6 + k / .12 * .5 : 1.1 - Math.min(.1, k));
+    const zz = Math.max(z, .78), pop = k < .07 ? .5 + k / .07 * .95 : k < .16 ? 1.45 - (k - .07) / .09 * .45 : 1, sh = n.crit && k < .25 ? Math.sin(k * 120) * 3 : 0;
+    const X = SX(n.x) + (n.dx || 0) * zz * Math.min(1, k * 4) + sh, Y = SY(n.y) - n.h * z - 10 * z - n.row * 28 * zz - k * 30 * zz, s = (n.crit ? 42 : 31) * zz * pop;
     g.save(); g.globalAlpha = k > .7 ? (1 - k) / .3 : 1; g.font = `${Math.round(s)}px 'Lilita One', Fredoka, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    if (n.crit && k < .4){ g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = (1 - k / .4) * .8; const r = s * 1.3; g.drawImage(GLW.pink, X - r, Y - r, r * 2, r * 2); g.restore(); }
     g.lineWidth = Math.max(3, s * .22); g.strokeStyle = n.crit ? '#4a0030' : '#3a1600'; g.strokeText(String(n.v), X, Y);
     const gr = g.createLinearGradient(0, Y - s / 2, 0, Y + s / 2); if (n.crit){ gr.addColorStop(0, '#fff0f8'); gr.addColorStop(1, '#ff3f8e'); } else { gr.addColorStop(0, '#fff6c8'); gr.addColorStop(1, '#ff9a1a'); }
     g.fillStyle = gr; g.fillText(String(n.v), X, Y); g.restore(); }
@@ -745,6 +787,8 @@ function advHero(g, SX, SY, z, t, ghost){
   const lean = S ? 0 : h.ax * h.mag * .15 + Math.sin(t * 1.7) * .018;
   if (!ghost){ g.save(); g.translate(X, Yg); g.scale(1, AK * .5); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .3 + .1 * Math.sin(t * 2.1); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 58 * z); gr.addColorStop(0, 'rgba(255,140,200,.8)'); gr.addColorStop(1, 'rgba(255,140,200,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 58 * z, 0, TAU); g.fill(); g.restore(); }
   const im = ADV.img.sak, R = ADV_SAK[view];
+  if (ADV.hold0 && !ADV.hold0.fired && !ghost){ const k = Math.min(1, (ADV.rt - ADV.hold0.t0) / SPIN_HOLD), R = mulb((Math.floor(ADV.rt / .04) * 17) | 0), cy = Y - HERO_H * z * .5, rr = HERO_H * z * (.42 + .1 * k);
+    for (let q = 0; q < 2 + Math.round(3 * k); q++){ const a0 = R() * TAU, a1 = a0 + .6 + R() * .6; advStrokeBolt(g, boltPts(R, X + Math.cos(a0) * rr * .7, cy + Math.sin(a0) * rr, X + Math.cos(a1) * rr * .7, cy + Math.sin(a1) * rr, 2, .6), z, .5 + .5 * k, .5); } }
   if (ADV.barrage && !ghost){ const B = ADV.barrage, age = t - B.t0, k = age < B.charge ? .45 + .55 * age / B.charge : Math.min(1, (B.charge + B.d - age) / .4) * .85; advAura(g, X, Y - HERO_H * z * .5, HERO_H * z * .42, HERO_H * z * .62, t, k); }
   if (im){ const hh = HERO_H * z * R[3] / ADV_SAK.front[3], w = hh * R[2] / R[3];
     g.save(); g.translate(X, Y - hh * .5); g.rotate(lean); if (flip) g.scale(-1, 1); g.drawImage(im, R[0], R[1], R[2], R[3], -w / 2, -hh * .5, w, hh);
@@ -812,6 +856,7 @@ function advInit(){
   orb.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); try { orb.setPointerCapture(e.pointerId); } catch (er) {} advChargeStart(); });
   const fire = e => { e.stopPropagation(); advChargeEnd(); };
   orb.addEventListener('pointerup', fire); orb.addEventListener('pointercancel', fire); orb.addEventListener('lostpointercapture', fire);
+  el.querySelectorAll('.ja-sk').forEach(b => { if (!b.querySelector('.ja-cdn')){ const n = document.createElement('b'); n.className = 'ja-cdn'; b.appendChild(n); } });
   qs('#ja-books').querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); advBookSet(+b.dataset.b); }));
   const tb = (id, fn) => qs(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); fn(); const b = qs(id); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); });
   tb('#ja-t0', advBeacon); tb('#ja-t1', advBarrage); tb('#ja-t3', advUlt);
@@ -857,7 +902,7 @@ function advBossSpawn(){
   if (best){ x = best.x; y = best.y; } else { x = h.x * .85; y = h.y * .85; }
   const S = SPECIES.boss, hp = Math.round(S.hp * (1 + .45 * (ADV.stage - 1))), m = advNewMon('boss', x, y);
   Object.assign(m, {boss: true, hp, maxhp: hp, born: t, next: t + 2.8, spawnT: -9});
-  ADV.mons.push(m); ADV.boss = m; ADV.shake = {t0: ADV.rt, d: .6, a: 6};
+  ADV.mons.push(m); ADV.boss = m; advShakeAdd(.45); advBuzz(35);
   for (let q = 0; q < 34; q++){ const a = Math.random() * TAU, v = 80 + Math.random() * 260; ADV.fx.push({k: q % 2 ? 'petal' : 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6 - 60, col: q % 3 ? 'pink' : 'w', t0: t, d: .7 + Math.random() * .5, s: 12 + Math.random() * 12, hz: 20, rot: Math.random() * 6}); }
   ADV.fx.push({k: 'shock', x, y, r: 320, t0: t, d: .7}); advImpact(x, y, 1.4, {d: 10});
   advBanner('Stage ' + ADV.stage + ' boss', S.name); aInit(); snd('ult'); advBossUI();
@@ -876,7 +921,7 @@ function advBossDie(m){
   const t = ADV.t; m.dead = t; m.gone = true; ADV.boss = null;
   for (let q = 0; q < 60; q++){ const a = Math.random() * TAU, v = 90 + Math.random() * 380; ADV.fx.push({k: q % 3 ? 'petal' : 'spark', x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6 - 90, col: q % 2 ? 'pink' : 'w', t0: t, d: .8 + Math.random() * .6, s: 14 + Math.random() * 16, hz: 120 + Math.random() * 120, rot: Math.random() * 6}); }
   ADV.fx.push({k: 'boom', x: m.x, y: m.y, r: 240, t0: t, d: 1, hz: 150, big: true}, {k: 'shock', x: m.x, y: m.y, r: 420, t0: t, d: .8}, {k: 'shock', x: m.x, y: m.y, r: 260, t0: t + .12, d: .6}, {k: 'pillar', x: m.x, y: m.y, t0: t, d: .45});
-  ADV.shake = {t0: ADV.rt, d: .6, a: 9}; ADV.stop = ADV.rt + .12; advImpact(m.x, m.y, 1.8, {d: 10});
+  advShakeAdd(.7); advPunch(.06); advBuzz(70); ADV.stop = ADV.rt + .12; advImpact(m.x, m.y, 1.8, {d: 10});
   ADV.stage++; ADV.kills = 0; ADV.need = advNeed(ADV.stage);
   advBanner('Boss defeated!', 'Stage ' + ADV.stage, 3400); aInit(); snd('ult_hit'); snd('combo', 8); advBossUI();
 }
@@ -905,24 +950,24 @@ function advB2UI(){
   const b0 = qs('#ja-t0'), b1 = qs('#ja-t1'), b3 = qs('#ja-t3'); if (!b0) return;
   const f0 = ADV.bch > 0 ? 0 : Math.min(...ADV.brech) / B2CD[0];
   b0.style.setProperty('--cd', (Math.min(1, f0) * 360).toFixed(1) + 'deg'); b0.classList.toggle('cool', f0 > 0);
-  b0.querySelectorAll('.ja-pips i').forEach((p, i) => p.classList.toggle('off', i >= ADV.bch));
-  [[b1, 1], [b3, 2]].forEach(([b, k]) => { const f = ADV.b2cd[k] / ADV.b2max[k]; b.style.setProperty('--cd', (Math.min(1, f) * 360).toFixed(1) + 'deg'); b.classList.toggle('cool', f > 0); });
+  b0.querySelectorAll('.ja-pips i').forEach((p, i) => p.classList.toggle('off', i >= ADV.bch)); advCdNum(b0, ADV.bch > 0 ? 0 : Math.min(...ADV.brech), 'b0');
+  [[b1, 1], [b3, 2]].forEach(([b, k]) => { const f = ADV.b2cd[k] / ADV.b2max[k]; b.style.setProperty('--cd', (Math.min(1, f) * 360).toFixed(1) + 'deg'); b.classList.toggle('cool', f > 0); advCdNum(b, ADV.b2cd[k], 'b' + k); });
   b1.classList.toggle('live', !!ADV.barrage);
 }
 /* 1 — the star beacon: set it down where she stands; every 2 seconds it sends two pink stars of light out in drifting curves */
 function advBeacon(){
   if (!ADV.on || ADV.bch <= 0) return; advAimCancel();
   const h = ADV.hero, t = ADV.t; ADV.bch--; ADV.brech.push(B2CD[0]);
-  ADV.beacons.push({x: h.x, y: h.y + 4, t0: t, d: 30, next: t + .6, flash: -9});
-  while (ADV.beacons.length > 3){ const o = ADV.beacons.shift(); ADV.fx.push({k: 'boom', x: o.x, y: o.y, r: 50, t0: t, d: .4, hz: 40}); }
-  h.cast = t; aInit(); snd('special'); advB2UI();
+  ADV.beacons.push({x: h.x, y: h.y + 4, t0: t, d: 30, next: t + .8, flash: -9, landed: false});
+  while (ADV.beacons.length > 3) advBeaconBreak(ADV.beacons.shift());
+  h.cast = t; advCastFx('#ffc94d'); advBuzz(10); aInit(); snd('special'); advB2UI();
 }
 function advStar(x, y, hz, a, o){ ADV.stars.push(Object.assign({x, y, hz, a, sp: 520, curve: 0, t0: ADV.t, life: 1.4, dmg: 45, pierce: 2, hit: new Set(), rot: Math.random() * 6, size: 1}, o)); }
 /* 2 — the star barrage: she powers up in a pink aura, then fires stars non-stop for 8 seconds at the closest monsters */
 function advBarrage(){
   if (!ADV.on || ADV.b2cd[1] > 0 || ADV.barrage) return; advAimCancel();
-  const t = ADV.t; ADV.barrage = {t0: t, charge: .9, d: 8, next: t + .9, n: 0};
-  ADV.b2cd[1] = ADV.b2max[1] = B2CD[1]; ADV.hero.cast = t; advB2UI(); aInit(); snd('special');
+  const t = ADV.t; ADV.barrage = {t0: t, charge: .9, d: 8, next: t + .9, n: 0, out: false};
+  ADV.b2cd[1] = ADV.b2max[1] = B2CD[1]; ADV.hero.cast = t; advCastFx('#ff5fc0'); advB2UI(); advBuzz(12); aInit(); snd('booster');
 }
 /* ult — star rain: a cut-in of her dashing across, then pink stars of David fall all over the screen */
 function advUlt(){
@@ -930,7 +975,7 @@ function advUlt(){
   ADV.ult = {phase: 'cut', rt0: ADV.rt, n: 0, max: 46, next: 0, drops: []};
   ADV.b2cd[2] = ADV.b2max[2] = B2CD[2]; ADV.hero.cast = ADV.t; advB2UI();
   const c = qs('#ja-cut'); c.hidden = false; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); clearTimeout(ADV.cutT); ADV.cutT = setTimeout(() => { c.hidden = true; c.classList.remove('go'); }, 1150);
-  aInit(); snd('ult');
+  advCastFx('#9a5cff'); advBuzz(25); aInit(); snd('ult');
 }
 function advB2Step(dt){
   const t = ADV.t, h = ADV.hero;
@@ -938,17 +983,20 @@ function advB2Step(dt){
   if (ADV.brech.length) ADV.brech = ADV.brech.map(v => v - dt).filter(v => { if (v <= 0){ ADV.bch = Math.min(3, ADV.bch + 1); return false; } return true; });
   /* beacons */
   for (let i = ADV.beacons.length - 1; i >= 0; i--){ const b = ADV.beacons[i];
-    if (t - b.t0 > b.d){ ADV.beacons.splice(i, 1); ADV.fx.push({k: 'boom', x: b.x, y: b.y, r: 50, t0: t, d: .4, hz: 40}); continue; }
-    if (t >= b.next){ b.next += 2; b.flash = t; for (let q = 0; q < 2; q++) advStar(b.x, b.y, 62, Math.random() * TAU, {curve: (Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * 1.1), sp: 470 + Math.random() * 130, life: 1.7, dmg: 48, pierce: 3}); if (Math.random() < .5){ aInit(); snd('atk_magic'); } } }
+    if (t - b.t0 > b.d){ ADV.beacons.splice(i, 1); advBeaconBreak(b); continue; }
+    if (!b.landed && t - b.t0 > .3){ b.landed = true; ADV.fx.push({k: 'shock', x: b.x, y: b.y, r: 120, t0: t, d: .35}); advDust(b.x, b.y, 60); advGust(b.x, b.y, 120, 220); advShakeAdd(.12); advBuzz(14); aInit(); snd('clink'); }
+    if (t >= b.next){ b.next += 2; b.flash = t; for (let q = 0; q < 6; q++){ const a = Math.random() * TAU; ADV.fx.push({k: 'spark', x: b.x, y: b.y, vx: Math.cos(a) * 90, vy: Math.sin(a) * 60 - 40, col: q % 2 ? 'gold' : 'pink', t0: t, d: .35, s: 10, hz: 62}); } for (let q = 0; q < 2; q++) advStar(b.x, b.y, 62, Math.random() * TAU, {curve: (Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * 1.1), sp: 470 + Math.random() * 130, life: 1.7, dmg: 48, pierce: 3}); if (Math.random() < .5){ aInit(); snd('atk_magic'); } } }
   /* barrage */
   const B = ADV.barrage;
   if (B){ const age = t - B.t0;
-    if (age > B.charge + B.d) ADV.barrage = null;
-    else if (age < B.charge){ if (Math.random() < dt * 40){ const a = Math.random() * TAU; ADV.fx.push({k: 'spark', x: h.x + Math.cos(a) * 40, y: h.y + Math.sin(a) * 20, vx: -Math.cos(a) * 20, vy: -90 - Math.random() * 90, col: Math.random() < .7 ? 'pink' : 'w', t0: t, d: .5, s: 8 + Math.random() * 8, hz: 10}); } }
-    else while (t >= B.next){ B.next += .07; B.n++;
+    if (age > B.charge + B.d){ ADV.barrage = null; ADV.fx.push({k: 'shock', x: h.x, y: h.y, r: 160, t0: t, d: .35}); }
+    else if (age < B.charge){ ADV.zpHold = Math.max(ADV.zpHold, .035 * age / B.charge); if (Math.random() < dt * 30){ const a = Math.random() * TAU, r = 90 + Math.random() * 60; ADV.fx.push({k: 'suck', x: h.x, y: h.y, hz: 60, a, r, t0: t, d: .3}); } if (Math.random() < dt * 40){ const a = Math.random() * TAU; ADV.fx.push({k: 'spark', x: h.x + Math.cos(a) * 40, y: h.y + Math.sin(a) * 20, vx: -Math.cos(a) * 20, vy: -90 - Math.random() * 90, col: Math.random() < .7 ? 'pink' : 'w', t0: t, d: .5, s: 8 + Math.random() * 8, hz: 10}); } }
+    else while (t >= B.next){ if (!B.out){ B.out = true; ADV.fx.push({k: 'shock', x: h.x, y: h.y, r: 240, t0: t, d: .4}); ADV.flashes.push({x: h.x, y: h.y, r: 220, t0: t, d: .35}); advShakeAdd(.28); advPunch(.03); advStopFor(.04); advBuzz(30); aInit(); snd('special'); }
+      B.next += .07; B.n++;
       const w = advWand(), near = ADV.mons.filter(m => !m.dead && Math.hypot(m.x - h.x, m.y - h.y) < 760).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y)).slice(0, 3);
       const tg = near[(Math.random() * near.length) | 0]; let a = tg ? Math.atan2(tg.y - w.y, tg.x - w.x) : Math.atan2(h.ay, h.ax); a += (Math.random() - .5) * .35;
       advStar(w.x, w.y, w.hz, a, {sp: 900, life: .95, dmg: 18, pierce: 1, size: .72, curve: (Math.random() - .5) * .5});
+      ADV.fx.push({k: 'muzzle', x: w.x, y: w.y, hz: w.hz, a: Math.atan2(Math.sin(a) * AK, Math.cos(a)), t0: t, d: .08, s: .4}); if (B.n % 3 === 0) advShakeAdd(.025);
       if (B.n % 4 === 1){ aInit(); snd('atk_magic'); } } }
   /* stars in flight */
   for (let i = ADV.stars.length - 1; i >= 0; i--){ const s = ADV.stars[i];
@@ -958,18 +1006,21 @@ function advB2Step(dt){
     if (gone){ ADV.stars.splice(i, 1); if (s.hit.size) advImpact(s.x, s.y, .05, {nodecal: true}); for (let q = 0; q < 4; q++) ADV.fx.push({k: 'spark', x: s.x, y: s.y, vx: (Math.random() - .5) * 90, vy: (Math.random() - .5) * 60, col: q % 2 ? 'pink' : 'w', t0: t, d: .3, s: 8 * s.size + 4, hz: s.hz}); } }
   /* ult */
   const U = ADV.ult;
-  if (U){
-    if (U.phase === 'cut'){ if (ADV.rt - U.rt0 > .95){ U.phase = 'rain'; U.next = t; aInit(); snd('special'); } }
+  if (U){ if (U.phase === 'cut') ADV.zpHold = Math.max(ADV.zpHold, .04);
+    if (U.phase === 'cut'){ if (ADV.rt - U.rt0 > .95){ U.phase = 'rain'; U.next = t; ADV.fx.push({k: 'screenflash', t0: t, d: .3}); advShakeAdd(.2); advBuzz(30); aInit(); snd('special'); } }
     else {
       const z = ADV.z, cx = ADV.cam.x, cy = ADV.cam.y, hw = ADV.W / 2 / z * .9, up = ADV.H * CAM_Y / (z * AK) * .88, dn = ADV.H * (1 - CAM_Y) / (z * AK) * .85;
       while (U.n < U.max && t >= U.next){ U.n++; U.next += .055;
         const vis = ADV.mons.filter(m => !m.dead && Math.abs(m.x - cx) < hw && m.y > cy - up && m.y < cy + dn), m = vis.length && Math.random() < .4 ? vis[(Math.random() * vis.length) | 0] : null;
         U.drops.push({x: m ? m.x + (Math.random() - .5) * 40 : cx + (Math.random() * 2 - 1) * hw, y: m ? m.y + (Math.random() - .5) * 30 : cy - up + Math.random() * (up + dn), t0: t, fall: .3, hit: false, rot: (Math.random() - .5) * .5, s: .85 + Math.random() * .4}); }
-      for (const d of U.drops) if (!d.hit && t - d.t0 >= d.fall){ d.hit = true; advHitArea(d.x, d.y, 115, 130 + Math.random() * 40, 150); advImpact(d.x, d.y, .4, {glyph: d.rot, d: 3.2});
+      for (const d of U.drops) if (!d.hit && t - d.t0 >= d.fall){ d.hit = true;
+        if (d.big){ advHitArea(d.x, d.y, 320, 260 + Math.random() * 60, 260); advImpact(d.x, d.y, 1.8, {glyph: d.rot, d: 6}); ADV.fx.push({k: 'shock', x: d.x, y: d.y, r: 520, t0: t, d: .7}, {k: 'shock', x: d.x, y: d.y, r: 320, t0: t + .1, d: .5}, {k: 'pillar', x: d.x, y: d.y, t0: t, d: .45}); advShakeAdd(.75); advPunch(.07); advStopFor(.11); advBuzz(70); aInit(); snd('ult_hit'); snd('boom'); continue; }
+        advHitArea(d.x, d.y, 115, 130 + Math.random() * 40, 150); advImpact(d.x, d.y, .4, {glyph: d.rot, d: 3.2}); advShakeAdd(.05);
         for (let q = 0; q < 6; q++){ const a = Math.random() * TAU, v = 60 + Math.random() * 160; ADV.fx.push({k: 'spark', x: d.x, y: d.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .5 - 60, col: q % 2 ? 'pink' : 'w', t0: t, d: .4, s: 10 + Math.random() * 8, hz: 6}); }
         if (U.n % 3 === 0){ aInit(); snd('hit'); } }
-      U.drops = U.drops.filter(d => t - d.t0 < d.fall + .7);
-      if (U.n >= U.max && !U.drops.length) ADV.ult = null; } }
+      if (U.n >= U.max && !U.fin){ U.fin = true; const vis = ADV.mons.filter(m => !m.dead && Math.abs(m.x - cx) < hw && m.y > cy - up && m.y < cy + dn); let fx = cx, fy = cy; if (vis.length){ fx = vis.reduce((a, m) => a + m.x, 0) / vis.length; fy = vis.reduce((a, m) => a + m.y, 0) / vis.length; } U.drops.push({x: fx, y: fy, t0: t + .35, fall: .5, hit: false, rot: 0, s: 3.2, big: true}); }
+      U.drops = U.drops.filter(d => t - d.t0 < d.fall + (d.big ? 1 : .7));
+      if (U.fin && !U.drops.length) ADV.ult = null; } }
   if (ADV.book === 2) advB2UI();
 }
 /* ---------- drawing for book 2 ---------- */
@@ -984,7 +1035,8 @@ function advDrawBeaconGround(g, b, SX, SY, z, t){
 }
 function advDrawBeacon(g, b, SX, SY, z, t){
   const age = t - b.t0, a = Math.min(1, age / .25) * Math.min(1, (b.d - age) / .6 + .0001), fl = Math.max(0, 1 - (t - b.flash) / .35); if (a <= 0) return;
-  const X = SX(b.x), Y = SY(b.y) - (62 + 6 * Math.sin(t * 2.4 + b.t0)) * z, r = Math.max(9, 22 * z) * (1 + .25 * fl);
+  const dropK = Math.min(1, age / .3), drop = age < .3 ? (1 - dropK * dropK) * 420 : age < .5 ? -Math.sin((age - .3) / .2 * Math.PI) * 14 : 0;
+  const X = SX(b.x), Y = SY(b.y) - (62 + 6 * Math.sin(t * 2.4 + b.t0) + drop) * z, r = Math.max(9, 22 * z) * (1 + .25 * fl);
   g.save(); g.globalAlpha = a;
   const gb = g.createLinearGradient(X, Y, X, SY(b.y)); gb.addColorStop(0, `rgba(255,190,235,${.55 + .3 * fl})`); gb.addColorStop(1, 'rgba(255,140,210,0)'); g.fillStyle = gb; g.fillRect(X - r * .28, Y, r * .56, SY(b.y) - Y);
   const gg = g.createRadialGradient(X, Y, 0, X, Y, r * 2.6); gg.addColorStop(0, `rgba(255,150,220,${.6 + .3 * fl})`); gg.addColorStop(1, 'rgba(255,110,200,0)'); g.fillStyle = gg; g.beginPath(); g.arc(X, Y, r * 2.6, 0, TAU); g.fill();
@@ -1153,7 +1205,7 @@ function advDrawParts(g, SX, SY, z, t, ground){
 /* light on the grass: lanterns and crystals, and every bright effect */
 function advDrawLights(g, SX, SY, z, t, x0, x1, y0, y1){
   const W = ADV.W, H = ADV.H;
-  const L = (x, y, r, rgb, a, add) => { if (a <= .01) return; const X = SX(x), Y = SY(y), R = r * z; if (X + R < 0 || X - R > W || Y + R < 0 || Y - R > H) return;
+  const L = (x, y, r, rgb, a, add) => { if (a <= .01 || !(r > 0)) return; const X = SX(x), Y = SY(y), R = r * z; if (X + R < 0 || X - R > W || Y + R < 0 || Y - R > H) return;
     g.save(); if (add) g.globalCompositeOperation = 'lighter'; g.translate(X, Y); g.scale(1, AK * .8); const gr = g.createRadialGradient(0, 0, 0, 0, 0, R); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(.5, `rgba(${rgb},${a * .45})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.restore(); };
   for (const p of ADV.map.props){ if (p.x < x0 - 200 || p.x > x1 + 200 || p.y < y0 - 200 || p.y > y1 + 200) continue;
     if (p.k === 'lantern'){ const f = .85 + .1 * Math.sin(t * 7 + p.x) + .05 * Math.sin(t * 13 + p.y); L(p.x, p.y + 8, 130, '255,200,120', .2 * f); L(p.x, p.y + 8, 60, '255,225,160', .12 * f, true); }
@@ -1162,7 +1214,7 @@ function advDrawLights(g, SX, SY, z, t, x0, x1, y0, y1){
   for (const s of ADV.stars) L(s.x, s.y, 46 * s.size, '255,140,210', .22);
   for (const b of ADV.beacons){ const fl = Math.max(0, 1 - (t - b.flash) / .35); L(b.x, b.y, 110, '255,140,210', .22 + .2 * fl); }
   for (const m of ADV.meteors){ const k = Math.min(1, (t - m.t0) / m.d); L(m.x, m.y, 80 + 220 * k, '255,120,200', .4 * k); }
-  if (ADV.ult) for (const d of ADV.ult.drops){ const k = Math.min(1, (t - d.t0) / d.fall); if (k < 1) L(d.x, d.y, 50 + 90 * k, '255,150,215', .38 * k); }
+  if (ADV.ult) for (const d of ADV.ult.drops){ const k = (t - d.t0) / d.fall; if (k >= 0 && k < 1) L(d.x, d.y, (50 + 90 * k) * (d.big ? 2.5 : 1), '255,150,215', .38 * k); }
   for (const f of ADV.flashes){ const k = (t - f.t0) / f.d; L(f.x, f.y, f.r * (.6 + .6 * k), '255,170,225', .5 * (1 - k)); L(f.x, f.y, f.r * .4, '255,235,245', .3 * (1 - k), true); }
   const h = ADV.hero; if (h.charge){ const w = advWand(), k = Math.min(1, (t - h.charge.t0) / 1.2); L(w.x, w.y, 70 + 60 * k, '255,120,200', .25 + .15 * k); }
   if (ADV.barrage) L(h.x, h.y, 130, '255,120,210', .3);
@@ -1174,7 +1226,7 @@ function advFxShadow(g, it, SX, SY, z, t){
   if (it.fx === 'star'){ r = 10 * o.size; a = .18; }
   else if (it.fx === 'ball'){ r = o.r * .9 + 6; a = .24; }
   else if (it.fx === 'beacon'){ r = 16; a = .2; }
-  else if (it.fx === 'drop'){ const k = Math.min(1, (t - o.t0) / o.fall); r = 18 + 30 * k; a = .1 + .25 * k; }
+  else if (it.fx === 'drop'){ const k = Math.max(0, Math.min(1, (t - o.t0) / o.fall)); r = (18 + 30 * k) * (o.big ? 2.6 : 1); a = .1 + .25 * k; }
   if (!r) return;
   g.fillStyle = `rgba(40,0,50,${a})`; g.beginPath(); g.ellipse(SX(o.x), SY(o.y), r * z, r * z * .38, 0, 0, TAU); g.fill();
 }
@@ -1187,4 +1239,38 @@ function advDrawFlies(g, SX, SY, z, t){
     for (const s of [-1, 1]){ g.beginPath(); g.ellipse(s * 3.4 * sc * f, -1.6 * sc, 3.4 * sc * f + .5, 2.8 * sc, s * .35, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.ellipse(s * 2.4 * sc * f, 1.6 * sc, 2.2 * sc * f + .4, 1.8 * sc, -s * .3, 0, TAU); g.fill(); g.stroke(); }
     g.fillStyle = '#4a2a40'; g.fillRect(-.7, -3 * sc, 1.4, 6 * sc);
     g.restore(); }
+}
+
+/* ===================== the feel of the skills: weight, punch, a signature on every cast ===================== */
+function advShakeAdd(a){ ADV.trauma = Math.min(1, ADV.trauma + a); }
+function advPunch(a){ ADV.zp = Math.min(.1, ADV.zp + a); }
+function advStopFor(s){ ADV.stop = Math.max(ADV.stop, ADV.rt + s); }
+function advBuzz(ms){ if (ADV.rt - ADV.buzzT < .07) return; ADV.buzzT = ADV.rt; buzz(ms); }
+/* every cast: the wand flares and a magic circle opens at her feet */
+function advCastFx(col){
+  const h = ADV.hero, t = ADV.t, w = advWand();
+  ADV.fx.push({k: 'castring', x: h.x, y: h.y, t0: t, d: .5, col}, {k: 'wandflash', x: w.x, y: w.y, hz: w.hz, t0: t, d: .25});
+  for (let i = 0; i < 8; i++){ const a = Math.random() * TAU; ADV.fx.push({k: 'spark', x: h.x + Math.cos(a) * 30, y: h.y + Math.sin(a) * 18, vx: Math.cos(a) * 30, vy: -60 - Math.random() * 80, col: 'pink', t0: t, d: .5, s: 8 + Math.random() * 6, hz: 10}); }
+}
+function advBeaconBreak(b){
+  const t = ADV.t;
+  for (let q = 0; q < 14; q++){ const a = Math.random() * TAU, v = 60 + Math.random() * 160; ADV.fx.push({k: 'spark', x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6 - 50, col: q % 2 ? 'gold' : 'pink', t0: t, d: .5, s: 10 + Math.random() * 8, hz: 62}); }
+  for (let q = 0; q < 6; q++){ const a = Math.random() * TAU; advPart('petal', b.x, b.y, 60, Math.cos(a) * 80, Math.sin(a) * 60, 80 + Math.random() * 80); }
+  ADV.flashes.push({x: b.x, y: b.y, r: 120, t0: t, d: .3}); aInit(); snd('ice');
+}
+function advDrawGroundFx(g, SX, SY, z, t){
+  for (const f of ADV.fx){ if (f.k !== 'castring') continue; const k = (t - f.t0) / f.d; if (k < 0 || k > 1) continue;
+    const X = SX(f.x), Y = SY(f.y), r = (24 + 96 * Math.sqrt(k)) * z;
+    g.save(); g.translate(X, Y); g.scale(1, AK); g.globalAlpha = 1 - k;
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.75, 'rgba(255,200,235,.25)'); gr.addColorStop(1, 'rgba(255,200,235,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+    g.strokeStyle = f.col; g.lineWidth = 4 * z + 1; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 1.6 * z + .5; g.beginPath(); g.arc(0, 0, r * .9, 0, TAU); g.stroke();
+    g.rotate(k * 1.4); sakuraPath(g, r * .72); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.4 * z + .4; g.stroke();
+    g.restore(); }
+}
+/* seconds left on a waiting button, and a shine the moment it is back */
+function advCdNum(b, rem, key){
+  const n = b.querySelector('.ja-cdn'), was = ADV.cdWas || (ADV.cdWas = {}); if (!n) return;
+  const txt = rem >= 1 ? String(Math.ceil(rem)) : ''; if (n.textContent !== txt) n.textContent = txt;
+  if (was[key] > 0 && !(rem > 0)){ b.classList.remove('ready'); void b.offsetWidth; b.classList.add('ready'); }
+  was[key] = rem;
 }

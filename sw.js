@@ -1,5 +1,5 @@
 /* Minesweeper Journey — offline support for the installed app */
-const CACHE = 'msj-2214baa20d';
+const CACHE = 'msj-836168e40e';
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "privacy.html", "terms.html", "fonts/fredoka-500.woff2", "fonts/fredoka-600.woff2", "fonts/fredoka-700.woff2", "fonts/lilita-one.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-48.png", "icons/icon-512.png", "icons/maskable-512.png", "img/adv_boss.webp", "img/adv_ground.webp", "img/adv_mon.webp", "img/adv_props.webp", "img/adv_sakura.webp", "img/adv_sakura_cut.webp", "img/hero_ivy.webp", "img/hero_ronin.webp", "img/hero_sakura.webp", "img/hero_shade.webp", "img/hero_volt.webp", "img/m_cheer.webp", "img/m_dizzy.webp", "img/m_point.webp", "img/m_scared.webp", "img/m_trophy.webp", "img/m_wave.webp", "img/mapbg.webp", "img/scene_bg.webp", "img/scene_gems.webp", "img/scene_hero.webp", "img/scene_water.webp", "audio/level.mp3", "audio/menu.mp3", "audio/win.mp3", "audio/woosh.mp3", "audio/sfx.wav"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -627,3 +627,11 @@
 #ja .ja-cut.go img{animation:jaCutRun 1.1s cubic-bezier(.25,.8,.3,1) both}
 @keyframes jaCutBand{0%{opacity:0;transform:skewY(-7deg) scaleY(.15);background-position:0 0,0 0}18%{opacity:1;transform:skewY(-7deg) scaleY(1)}82%{opacity:1}100%{opacity:0;transform:skewY(-7deg) scaleY(.5);background-position:-600px 0,0 0}}
 @keyframes jaCutRun{0%{transform:translateX(-110%)}38%{transform:translateX(calc(50vw - 50%))}68%{transform:translateX(calc(50vw - 38%))}100%{transform:translateX(130vw)}}
+
+/* skill buttons: a press you can feel, seconds left, a shine when ready */
+#ja .ja-cdn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 24px/1 var(--fd);font-weight:400;color:#fff;text-shadow:0 2px 0 rgba(20,0,50,.55),0 0 6px rgba(20,0,50,.4);pointer-events:none;z-index:2}
+#ja .ja-sk.s0 .ja-cdn{font-size:32px}
+#ja .ja-sk.hit{animation:jaPress .34s cubic-bezier(.3,1.7,.5,1)}
+@keyframes jaPress{0%{transform:scale(.84)}100%{transform:scale(1)}}
+#ja .ja-sk.ready{animation:jaReady .55s ease}
+@keyframes jaReady{0%{filter:brightness(2.1) saturate(1.3);transform:scale(1)}35%{transform:scale(1.13)}100%{filter:none;transform:scale(1)}}
