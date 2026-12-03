@@ -5,7 +5,7 @@ Areas are in `CLAUDE.md`: Yochai — the Minesweeper game itself; David — Hero
 
 | Team | Working on | Main files | Since |
 |---|---|---|---|
-| David + Claude | Hero Adventure: the feel of the skills (casts, finales, impact weight, button feedback) | `src/journey/j11.js`, `#ja` parts of `jr.css` | 2026-12-03 |
+| David + Claude | — | — | — |
 | Yochai + Claude | — | — | — |
 
 ## Requests between the teams
