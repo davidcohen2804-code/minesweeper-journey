@@ -990,7 +990,7 @@ button.face:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 #ja .ja-chip b{display:block;font:400 17px/1 var(--fd);color:#fff;text-shadow:0 2px 0 rgba(26,8,64,.6)}
 #ja .ja-hp{display:block;width:112px;height:10px;margin-top:5px;border-radius:6px;background:#2a1a5a;border:2px solid #1a0840;overflow:hidden}
 #ja .ja-hp i{display:block;height:100%;width:100%;background:linear-gradient(180deg,#9dff7a,#2fbf4a)}
-#ja .ja-banner{position:absolute;left:50%;width:max-content;max-width:calc(100% - 40px);white-space:nowrap;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);text-align:center;pointer-events:none;padding:10px 26px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,228,242,.92));border:3px solid #fff;box-shadow:0 6px 0 #c2569a,0 12px 26px rgba(60,0,60,.3)}
+#ja .ja-banner{position:absolute;left:50%;width:max-content;max-width:calc(100% - 40px);white-space:nowrap;top:calc(env(safe-area-inset-top,0px) + 124px);transform:translateX(-50%);text-align:center;pointer-events:none;padding:10px 26px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,228,242,.92));border:3px solid #fff;box-shadow:0 6px 0 #c2569a,0 12px 26px rgba(60,0,60,.3)}
 #ja .ja-banner small{display:block;font:600 12px var(--fb);letter-spacing:2px;text-transform:uppercase;color:#c2569a}
 #ja .ja-banner b{display:block;font:400 28px/1.1 var(--fd);color:#6b1d5e}
 #ja .ja-banner.go{animation:jaBan 3.2s ease both}
@@ -1006,7 +1006,7 @@ button.face:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 #ja .ja-joy.on{opacity:1}
 #ja .ja-joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3fa,#ff8fc8 55%,#c2369a);border:3px solid #fff;box-shadow:0 4px 0 #8a1a6a,0 8px 14px rgba(60,0,60,.35)}
 #ja.aiming .ja-joy{opacity:.2}
-#ja .ja-hint{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translate(-50%,-8px);padding:10px 20px;border-radius:16px;background:rgba(26,8,64,.72);border:2px solid rgba(255,255,255,.55);color:#fff;font:400 17px/1.2 var(--fd);letter-spacing:.3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+#ja .ja-hint{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 124px);transform:translate(-50%,-8px);padding:10px 20px;border-radius:16px;background:rgba(26,8,64,.72);border:2px solid rgba(255,255,255,.55);color:#fff;font:400 17px/1.2 var(--fd);letter-spacing:.3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 #ja.aiming .ja-hint{opacity:1;transform:translate(-50%,0)}
 #ja .ja-sk .ja-ic{width:46%;height:46%;display:flex;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
 #ja .ja-sk .ja-ic svg{width:100%;height:100%}
@@ -1026,6 +1026,38 @@ button.face:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 #jh .sbtn .sbi.adv{background:radial-gradient(circle at 35% 28%,#ffe0f0,#ff6fb8 55%,#b8287a);overflow:hidden}
 #jh .sbtn .sbi.adv img{width:100%;height:100%;object-fit:cover;object-position:center 8%;border-radius:16px}
 #jh .sbtn .sbadge.new{min-width:auto;width:auto;padding:0 6px;font-size:11px;letter-spacing:.5px;background:#ff3f8e}
+
+/* the boss bar: kills until the boss comes, then the boss's life */
+#ja .ja-boss{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 68px);transform:translateX(-50%);width:min(340px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:16px;background:rgba(26,8,64,.66);border:2px solid rgba(255,255,255,.6);box-shadow:0 4px 10px rgba(20,0,60,.3);pointer-events:none}
+#ja .ja-bico{width:26px;height:26px;flex:none;display:flex}
+#ja .ja-bico svg{width:100%;height:100%}
+#ja .ja-bmid{flex:1;min-width:0}
+#ja .ja-bmid b{display:block;font:400 14px/1.15 var(--fd);color:#fff;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ja .ja-bbar{display:block;height:10px;margin-top:5px;border-radius:6px;background:#2a1a5a;border:2px solid #1a0840;overflow:hidden}
+#ja .ja-bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff7ac6);transition:width .25s}
+#ja .ja-boss em{flex:none;min-width:46px;text-align:right;font:400 15px/1 var(--fd);font-style:normal;color:#ffd23f}
+#ja .ja-boss.fight{border-color:#ffb3d0;background:rgba(70,6,40,.72)}
+#ja .ja-boss.fight .ja-bbar i{background:linear-gradient(180deg,#ff8a9a,#e0283c)}
+/* skill books */
+#ja .ja-books{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 226px);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(26,8,64,.62);border:2px solid rgba(255,255,255,.6);box-shadow:0 4px 10px rgba(20,0,60,.3)}
+#ja .ja-books button{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;font:400 18px/1 var(--fd);padding:0;touch-action:none}
+#ja .ja-books button.on{background:radial-gradient(circle at 38% 32%,#fff3fa,#ff8fc8 60%,#c2369a);border-color:#fff;box-shadow:0 3px 0 #8a1a6a}
+#ja .ja-sk.t0{--c1:#fff6d6;--c2:#ffc94d;--c3:#e0821a;--sh:#8a4600}
+#ja .ja-sk.t1{--c1:#ffe0f4;--c2:#ff5fc0;--c3:#c21f8a;--sh:#7a0f55}
+#ja .ja-sk.t3{--c1:#f1e4ff;--c2:#9a5cff;--c3:#5a22c8;--sh:#2e0c78;border-color:#ffd23f}
+#ja .ja-sk.t3 em{padding:0 5px;background:#7a3a00;border-color:#ffd23f;font-size:11px}
+#ja .ja-sk.t1.live{box-shadow:0 5px 0 var(--sh),0 0 0 4px rgba(255,160,220,.55),0 0 26px 8px rgba(255,110,200,.75)}
+#ja .ja-pips{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);display:flex;gap:4px;z-index:1}
+#ja .ja-pips i{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #8a4600;box-sizing:border-box}
+#ja .ja-pips i.off{background:#3a2a5a}
+/* the ultimate's cut-in: Sakura dashes across a pink band */
+#ja .ja-cut{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+#ja .ja-cut::before{content:"";position:absolute;left:-10%;right:-10%;top:30%;height:40%;transform:skewY(-7deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 2px,transparent 2px 46px),linear-gradient(90deg,rgba(255,110,200,0),rgba(255,120,205,.88) 16%,rgba(255,205,238,.95) 50%,rgba(255,120,205,.88) 84%,rgba(255,110,200,0));opacity:0}
+#ja .ja-cut img{position:absolute;top:22%;height:56%;left:0;transform:translateX(-120%);filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 16px #ff6fc4)}
+#ja .ja-cut.go::before{animation:jaCutBand 1.1s ease both}
+#ja .ja-cut.go img{animation:jaCutRun 1.1s cubic-bezier(.25,.8,.3,1) both}
+@keyframes jaCutBand{0%{opacity:0;transform:skewY(-7deg) scaleY(.15);background-position:0 0,0 0}18%{opacity:1;transform:skewY(-7deg) scaleY(1)}82%{opacity:1}100%{opacity:0;transform:skewY(-7deg) scaleY(.5);background-position:-600px 0,0 0}}
+@keyframes jaCutRun{0%{transform:translateX(-110%)}38%{transform:translateX(calc(50vw - 50%))}68%{transform:translateX(calc(50vw - 38%))}100%{transform:translateX(130vw)}}
 
 </style>
 </head>
@@ -1200,10 +1232,18 @@ button.face:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
    <button type="button" class="rbtn" id="ja-home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-6h3v6h5V10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <div class="ja-chip"><img id="ja-pic" alt=""><div><b>Sakura</b><span class="ja-hp"><i></i></span></div></div>
   </div>
+  <div class="ja-boss" id="ja-boss"><span class="ja-bico"><svg viewBox="0 0 24 24"><path d="M3 18.5h18l-1.7-9.6-4.6 3.8L12 5l-2.7 7.7-4.6-3.8z" fill="#ffd23f" stroke="#7a3a00" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div class="ja-bmid"><b id="ja-bname">Stage 1 · Boss</b><span class="ja-bbar"><i id="ja-bfill"></i></span></div><em id="ja-bcount">0/25</em></div>
+  <div class="ja-cut" id="ja-cut" hidden><img id="ja-cut-img" alt=""></div>
   <div class="ja-banner" id="ja-banner" hidden><small>Hero Adventure</small><b>Sakura Garden</b></div>
   <div class="ja-joy" id="ja-joy" aria-hidden="true"><i id="ja-knob"></i></div>
   <div class="ja-hint" id="ja-hint">Tap where it should fall</div>
-  <div class="ja-skills">
+  <div class="ja-books" id="ja-books"><button type="button" data-b="1" class="on" aria-label="Skill book 1">1</button><button type="button" data-b="2" aria-label="Skill book 2">2</button></div>
+  <div class="ja-skills b2" id="ja-skills2" hidden>
+   <button type="button" class="ja-sk s0 t0" id="ja-t0" aria-label="Star beacon"><span class="ja-ic"><svg viewBox="0 0 24 24"><path d="M12 1.8l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" fill="#fff"/><path d="M8.4 22h7.2l-1.4-4.6H9.8z" fill="#fff"/></svg></span><em>1</em><span class="ja-pips"><i></i><i></i><i></i></span></button>
+   <button type="button" class="ja-sk s1 t1" id="ja-t1" aria-label="Star barrage"><span class="ja-ic"><svg viewBox="0 0 24 24"><path d="M7 4.5l1.3 3.4 3.4 1.3-3.4 1.3L7 13.9l-1.3-3.4-3.4-1.3 3.4-1.3zM16.5 3l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM15 12l1.4 3.6 3.6 1.4-3.6 1.4L15 22l-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#fff"/></svg></span><em>2</em></button>
+   <button type="button" class="ja-sk s3 t3" id="ja-t3" aria-label="Ultimate: star rain"><span class="ja-ic"><svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 14.2H3.8zM12 21.5L3.8 7.3h16.4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><em>ULT</em></button>
+  </div>
+  <div class="ja-skills" id="ja-skills1">
    <button type="button" class="ja-sk s0" id="ja-sk0" aria-label="Lightning circle"><span class="ja-ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="18.6" rx="9.6" ry="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M13.4 1.8L7.6 11h4l-2.2 8.6 6.9-10.4h-4.2z" fill="#fff"/></svg></span><em>1</em></button>
    <button type="button" class="ja-sk s1" id="ja-sk1" aria-label="Plasma orb — hold to charge"><span class="ja-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2" fill="#fff"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span><em>2</em></button>
    <button type="button" class="ja-sk s2" id="ja-sk2" aria-label="Flower trails"><span class="ja-ic"><svg viewBox="0 0 24 24"><g fill="#fff"><ellipse cx="12" cy="6.2" rx="3.3" ry="4.4"/><ellipse cx="12" cy="17.8" rx="3.3" ry="4.4"/><ellipse cx="6.2" cy="12" rx="4.4" ry="3.3"/><ellipse cx="17.8" cy="12" rx="4.4" ry="3.3"/></g><circle cx="12" cy="12" r="3" fill="#ffd34d"/></svg></span><em>3</em></button>
@@ -4005,12 +4045,17 @@ const SPECIES = {
   slime: {f: ['slime0', 'slime1'], h: 84, spd: 58, hop: true, hp: 140, col: 'pink', name: 'Bloom Slime'},
   mush: {f: ['mush0', 'mush1'], h: 92, spd: 72, hp: 180, col: 'orange', name: 'Grumpy Cap'},
   bomb: {f: ['bomb0', 'bomb1'], h: 104, spd: 64, hp: 230, col: 'gold', fuse: [.17, .1], name: 'Fuse Imp'},
+  boss: {f: ['boss0', 'boss1'], h: 340, spd: 0, hp: 6000, col: 'pink', rad: 100, boss: true, name: 'Thorn Bloom Queen'},
 };
 const AK = .8, HERO_H = 128, WALK = 340, WORLD_R = 2100, CAM_Y = .64;
 const ADV = {on: false, raf: 0, cv: null, g: null, W: 0, H: 0, dpr: 1, z: 1, t: 0, last: 0, img: {}, ready: null, map: null,
-  hero: null, mons: [], fx: [], petals: [], storms: [], strikes: [], balls: [], rings: [], nums: [], cam: {x: 0, y: 0}, tap: {id: null}, joy: {id: null, on: false, dx: 0, dy: 0}, mark: null, keys: {}, aim: null, ts: 1, dark: 0, rt: 0, meteors: [], fields: [], shake: null, spin: null, hold0: null, sk: [0, 0, 0], vig: null, intro: 0, flw: null};
+  hero: null, mons: [], fx: [], petals: [], storms: [], strikes: [], balls: [], rings: [], nums: [], cam: {x: 0, y: 0}, tap: {id: null}, joy: {id: null, on: false, dx: 0, dy: 0}, mark: null, keys: {}, aim: null, ts: 1, dark: 0, rt: 0, meteors: [], fields: [], shake: null, spin: null, hold0: null, book: 1, b2cd: [0, 0, 0], b2max: [30, 18, 40], bch: 3, brech: [], beacons: [], stars: [], barrage: null, ult: null, boss: null, stage: 1, kills: 0, need: 25, sk: [0, 0, 0], vig: null, intro: 0, flw: null};
 /* Sakura's three skills: 1 a pink circle of lightning, 2 a pink plasma orb (tap = small, hold = charge a big one), 3 flower trails that catch monsters and pull them in */
 const SKCD = [3.2, .35, 7, 9];
+/* skill book 2: 1 = star beacon (3 charges, each recharges in 30 s), 2 = star barrage, ult = star rain */
+const B2CD = [30, 18, 40];
+const ADV_BOSS = {boss0: [4, 4, 382, 372], boss1: [390, 4, 429, 398]};
+const advRad = m => SPECIES[m.sp].rad || 0;
 /* the floating hero seen from 5 directions (right-facing; mirrored for the left) — filled in when the turnaround art is ready */
 const ADV_SAK = {front: [4, 4, 191, 307], front34: [199, 4, 193, 303], side: [396, 4, 191, 303], back34: [591, 4, 182, 305], back: [777, 4, 193, 306]};
 /* where the wand's star sits in each view (fraction of the picture, from its top-left) */
@@ -4019,7 +4064,7 @@ const SAK_WAND = {front: [.88, .26], front34: [.89, .28], side: [.89, .28], back
 function advLoad(){
   if (ADV.ready) return ADV.ready;
   const im = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-  ADV.ready = Promise.all([im('img/adv_mon.webp'), im('img/adv_props.webp'), im('img/adv_ground.webp'), ADV_SAK ? im('img/adv_sakura.webp') : null, heroArt('sakura')]).then(([m, p, gr, sk]) => { ADV.img = {mon: m, props: p, ground: gr, sak: sk}; glowInit(); ADV.flw = advFlowers(); });
+  ADV.ready = Promise.all([im('img/adv_mon.webp'), im('img/adv_props.webp'), im('img/adv_ground.webp'), ADV_SAK ? im('img/adv_sakura.webp') : null, im('img/adv_boss.webp'), heroArt('sakura')]).then(([m, p, gr, sk, bo]) => { ADV.img = {mon: m, props: p, ground: gr, sak: sk, boss: bo}; glowInit(); ADV.flw = advFlowers(); });
   return ADV.ready;
 }
 
@@ -4128,11 +4173,13 @@ function advOpen(){
     ADV.map = ADV.map || advMap(); ADV.mons = advMonsters(ADV.map);
     ADV.hero = {x: 0, y: 40, ax: 0, ay: 1, dir: 1, moving: false, mag: 0, cast: -9, charge: null, hp: 1, tgt: null};
     ADV.cam = {x: 0, y: 40}; ADV.fx = []; ADV.storms = []; ADV.strikes = []; ADV.balls = []; ADV.rings = []; ADV.nums = []; ADV.mark = null; ADV.tap.id = null; ADV.meteors = []; ADV.fields = []; ADV.aim = null; ADV.ts = 1; ADV.dark = 0; ADV.shake = null; ADV.spin = null; ADV.hold0 = null; advJoyRest();
+    ADV.b2cd = [0, 0, 0]; ADV.bch = 3; ADV.brech = []; ADV.beacons = []; ADV.stars = []; ADV.barrage = null; ADV.ult = null; ADV.boss = null; ADV.stage = 1; ADV.kills = 0; ADV.need = advNeed(1);
+    ADV.book = 0; advBookSet(1); advBossUI(); qs('#ja-cut-img').src = 'img/adv_sakura_cut.webp';
     ADV.sk = [0, 0, 0, 0]; ADV.skMax = SKCD.slice(); ADV.t = 0; ADV.last = performance.now();
     ADV.petals = []; for (let i = 0; i < 34; i++) ADV.petals.push(advPetal(true));
     qs('#ja-pic').src = portrait('sakura'); advResize(); ADV.on = true; [0, 1, 2, 3].forEach(advSkUI);
     cancelAnimationFrame(ADV.raf); const loop = (now) => { if (!ADV.on) return; ADV.raf = requestAnimationFrame(loop); advFrame(now); }; ADV.raf = requestAnimationFrame(loop);
-    const ban = qs('#ja-banner'); ban.hidden = false; ban.classList.remove('go'); void ban.offsetWidth; ban.classList.add('go'); clearTimeout(ADV.banT); ADV.banT = setTimeout(() => { ban.hidden = true; }, 3200);
+    advBanner('Hero Adventure', 'Sakura Garden');
     music('level');
   });
 }
@@ -4140,7 +4187,7 @@ function advClose(){ ADV.on = false; cancelAnimationFrame(ADV.raf); ADV.tap.id =
 function advResize(){
   const r = qs('#ja').getBoundingClientRect(); ADV.W = r.width; ADV.H = r.height; ADV.dpr = Math.min(2, devicePixelRatio || 1);
   ADV.cv.width = Math.round(ADV.W * ADV.dpr); ADV.cv.height = Math.round(ADV.H * ADV.dpr);
-  ADV.z = Math.max(.4, Math.min(.85, Math.min(ADV.W, ADV.H * .6) / 820));
+  ADV.z = Math.max(.32, Math.min(.7, Math.min(ADV.W, ADV.H * .6) / 1050));
   const v = ADV.vig = document.createElement('canvas'); v.width = 256; v.height = 256; const g = v.getContext('2d');
   const gr = g.createRadialGradient(128, 128, 60, 128, 128, 182); gr.addColorStop(0, 'rgba(20,0,50,0)'); gr.addColorStop(1, 'rgba(20,0,50,.42)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
 }
@@ -4159,8 +4206,9 @@ function advFlowers(){
 /* ---------- simulation ---------- */
 function advFrame(now){
   const rdt = Math.min(.05, (now - ADV.last) / 1000); ADV.last = now; ADV.rt += rdt;
-  ADV.ts += ((ADV.aim ? .2 : 1) - ADV.ts) * Math.min(1, rdt * 9);
-  ADV.dark += ((ADV.aim ? 1 : 0) - ADV.dark) * Math.min(1, rdt * 8);
+  const cut = ADV.ult && ADV.ult.phase === 'cut';
+  ADV.ts += ((ADV.aim ? .2 : cut ? .12 : 1) - ADV.ts) * Math.min(1, rdt * (cut ? 14 : 9));
+  ADV.dark += ((ADV.aim ? 1 : ADV.ult ? .5 : 0) - ADV.dark) * Math.min(1, rdt * 8);
   const dt = rdt * ADV.ts * (ADV.tm || 1); ADV.t += dt;
   advStep(dt); advDraw();
 }
@@ -4173,7 +4221,7 @@ function advStep(dt){
     if (d < 4){ h.tgt = null; if (ADV.mark && !ADV.mark.end) ADV.mark.end = t; }
     else { ux = dx / d; uy = dy / d; sp = Math.min(WALK, 70 + d * 3.4); step = Math.min(d, sp * dt); } }
   if (h.charge){ sp *= .45; step *= .45; }
-  if (ADV.spin){ sp = 0; step = 0; }
+  if (ADV.spin || (ADV.barrage && t - ADV.barrage.t0 < ADV.barrage.charge)){ sp = 0; step = 0; }
   h.mag += (sp / WALK - h.mag) * Math.min(1, dt * 8);
   if (step > 0){
     let nx = h.x + ux * step, ny = h.y + uy * step; const rr = Math.hypot(nx, ny), lim = WORLD_R - 40;
@@ -4184,11 +4232,12 @@ function advStep(dt){
   ADV.cam.x += (h.x - ADV.cam.x) * Math.min(1, dt * 6); ADV.cam.y += (h.y - ADV.cam.y) * Math.min(1, dt * 6);
   for (let k = 0; k < 4; k++) if (ADV.sk[k] > 0){ ADV.sk[k] = Math.max(0, ADV.sk[k] - dt); advSkUI(k); }
   if (h.charge){ const k = Math.min(1, (t - h.charge.t0) / 1.2); qs('#ja-sk1').style.setProperty('--ch', (k * 360).toFixed(1) + 'deg'); if (k >= 1 && !h.charge.full){ h.charge.full = true; qs('#ja-sk1').classList.add('full'); aInit(); snd('star', 2); } }
-  advStorms(dt); advBalls(dt); advRings(dt); advMeteors(dt); advSpinStep(dt); advHoldStep();
+  advStorms(dt); advBalls(dt); advRings(dt); advMeteors(dt); advSpinStep(dt); advHoldStep(); advB2Step(dt);
   /* monsters */
   for (const m of ADV.mons){
     const S = SPECIES[m.sp];
-    if (m.dead){ if (t > m.respawn){ const a = Math.random() * TAU, r = 30 + Math.random() * 90; m.x = m.hx + Math.cos(a) * r; m.y = m.hy + Math.sin(a) * r; if (!advBlocked(ADV.map, m.x, m.y, 28)){ m.dead = 0; m.hp = S.hp; m.born = t; m.st = 'idle'; m.wait = 1; m.pull = 0; } } continue; }
+    if (m.boss){ if (!m.dead) advBossStep(m, dt); continue; }
+    if (m.dead){ if (m.minion) continue; if (t > m.respawn){ const a = Math.random() * TAU, r = 30 + Math.random() * 90; m.x = m.hx + Math.cos(a) * r; m.y = m.hy + Math.sin(a) * r; if (!advBlocked(ADV.map, m.x, m.y, 28)){ m.dead = 0; m.hp = S.hp; m.born = t; m.st = 'idle'; m.wait = 1; m.pull = 0; } } continue; }
     if (m.kx || m.ky){ const nx = m.x + m.kx * dt, ny = m.y + m.ky * dt; if (!advBlocked(ADV.map, nx, ny, 24)){ m.x = nx; m.y = ny; } m.kx *= Math.pow(.02, dt); m.ky *= Math.pow(.02, dt); if (Math.abs(m.kx) + Math.abs(m.ky) < 4) m.kx = m.ky = 0; }
     const dx = h.x - m.x, dy = h.y - m.y, d = Math.hypot(dx, dy) || 1;
     if (m.pull){ /* caught by the flowers: dragged to Sakura */
@@ -4210,12 +4259,14 @@ function advStep(dt){
     } else if (m.st === 'walk'){ m.st = 'idle'; m.wait = 1 + Math.random() * 2.5; }
     m.moving = moving; if (moving) m.ph += dt * (S.hop ? 2.4 : 3.4);
   }
+  if (ADV.mons.some(m => m.gone)) ADV.mons = ADV.mons.filter(m => !m.gone);
+  const rr = m => SPECIES[m.sp].boss ? SPECIES[m.sp].rad : SPECIES[m.sp].h * .4;
   for (let i = 0; i < ADV.mons.length; i++){ const a = ADV.mons[i]; if (a.dead) continue;
     for (let j = i + 1; j < ADV.mons.length; j++){ const b = ADV.mons[j]; if (b.dead) continue;
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), need = (SPECIES[a.sp].h + SPECIES[b.sp].h) * .4;
-      if (d < need && d > .01){ const push = (need - d) * .5 * Math.min(1, dt * 10), ux = dx / d, uy = dy / d;
-        if (!advBlocked(ADV.map, a.x - ux * push, a.y - uy * push, 24)){ a.x -= ux * push; a.y -= uy * push; }
-        if (!advBlocked(ADV.map, b.x + ux * push, b.y + uy * push, 24)){ b.x += ux * push; b.y += uy * push; } } } }
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), need = rr(a) + rr(b);
+      if (d < need && d > .01){ const push = (need - d) * .5 * Math.min(1, dt * 10), ux = dx / d, uy = dy / d, ka = a.boss ? 0 : b.boss ? 2 : 1, kb = b.boss ? 0 : a.boss ? 2 : 1;
+        if (ka && !advBlocked(ADV.map, a.x - ux * push * ka, a.y - uy * push * ka, 24)){ a.x -= ux * push * ka; a.y -= uy * push * ka; }
+        if (kb && !advBlocked(ADV.map, b.x + ux * push * kb, b.y + uy * push * kb, 24)){ b.x += ux * push * kb; b.y += uy * push * kb; } } } }
   for (const p of ADV.petals){ p.x += (p.vx + Math.sin(t * 1.3 + p.sw) * 16) * dt; p.y += p.vy * dt; p.a += p.va * dt; if (p.y > ADV.H + 20 || p.x > ADV.W + 30) Object.assign(p, advPetal(false), {x: Math.random() * ADV.W * 1.2 - ADV.W * .2}); }
   for (let i = ADV.fx.length - 1; i >= 0; i--) if (t - ADV.fx[i].t0 > ADV.fx[i].d) ADV.fx.splice(i, 1);
   for (let i = ADV.nums.length - 1; i >= 0; i--) if (t - ADV.nums[i].t0 > 1.1) ADV.nums.splice(i, 1);
@@ -4225,16 +4276,17 @@ function advDamage(m, dmg, fx, fy, push){
   if (m.dead) return; const t = ADV.t, S = SPECIES[m.sp], crit = Math.random() < .15;
   const v = Math.max(1, Math.round(dmg * (crit ? 1.7 : 1) * (.88 + Math.random() * .24)));
   m.hp -= v; m.hit = t; m.shown = t; if (!m.pull) { m.seen = t; m.st = 'watch'; }
-  const dx = m.x - fx, dy = m.y - fy, d = Math.hypot(dx, dy) || 1; m.kx += dx / d * (push || 120); m.ky += dy / d * (push || 120);
+  if (!m.boss){ const dx = m.x - fx, dy = m.y - fy, d = Math.hypot(dx, dy) || 1; m.kx += dx / d * (push || 120); m.ky += dy / d * (push || 120); }
   if (t - m.stackT > .55) m.stack = 0; m.stackT = t;
   ADV.nums.push({x: m.x + (Math.random() - .5) * 14, y: m.y, h: S.h, v, crit, t0: t, row: m.stack++});
-  if (m.hp <= 0){ m.dead = t; m.respawn = t + 7 + Math.random() * 3; m.pull = 0;
+  if (m.boss){ advBossUI(); if (m.hp <= 0) advBossDie(m); return; }
+  if (m.hp <= 0){ m.dead = t; m.respawn = t + 7 + Math.random() * 3; m.pull = 0; if (m.minion) m.gone = true; advKill(m);
     for (let i = 0; i < 18; i++){ const a = Math.random() * TAU, sp = 60 + Math.random() * 160; ADV.fx.push({k: 'spark', x: m.x, y: m.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .6 - 60, col: i % 3 ? S.col : 'w', t0: t, d: .55 + Math.random() * .35, s: 10 + Math.random() * 12, hz: S.h * .45}); }
     ADV.fx.push({k: 'poof', x: m.x, y: m.y, sp: m.sp, dir: m.dir, t0: t, d: .45});
     aInit(); snd('pop', 6); snd('combo', 4); }
 }
 function advHitArea(x, y, r, dmg, push, once){
-  let n = 0; for (const m of ADV.mons){ if (m.dead || (once && once.has(m))) continue; if (Math.hypot(m.x - x, (m.y - y) * 1.15) < r){ advDamage(m, dmg, x, y, push); if (once) once.add(m); n++; } } return n;
+  let n = 0; for (const m of ADV.mons){ if (m.dead || (once && once.has(m))) continue; if (Math.hypot(m.x - x, (m.y - y) * 1.15) < r + advRad(m)){ advDamage(m, dmg, x, y, push); if (once) once.add(m); n++; } } return n;
 }
 
 /* a natural lightning path between two points (midpoint displacement) */
@@ -4279,11 +4331,12 @@ function advSpinStep(dt){
   S.R = 40 + 520 * (1 - Math.pow(1 - u, 2.4));
   const rot = age * TAU * SPIN_REV;
   for (const m of ADV.mons){ if (m.dead) continue; const dx = m.x - h.x, dy = m.y - h.y, d = Math.hypot(dx, dy);
-    if (!S.hit.has(m) && d <= S.R + 20){ S.hit.add(m); advDamage(m, 70 + Math.random() * 25, h.x, h.y, 260); continue; }
-    if (d > S.R) continue;
+    const mr = advRad(m);
+    if (!S.hit.has(m) && d - mr <= S.R + 20){ S.hit.add(m); advDamage(m, 70 + Math.random() * 25, h.x, h.y, 260); continue; }
+    if (d - mr > S.R) continue;
     const ang = Math.atan2(dy, dx);
     for (let i = 0; i < SPIN_ARMS; i++){ let da = ang - (rot + i * TAU / SPIN_ARMS - d / 240); da = ((da % TAU) + TAU) % TAU; if (da > Math.PI) da -= TAU;
-      if (Math.abs(da) * d < 36){ if (t - (S.arm.get(m) || -9) > .3){ S.arm.set(m, t); advDamage(m, 18 + Math.random() * 8, h.x, h.y, 60); } break; } } }
+      if (Math.abs(da) * d < 36 + mr){ if (t - (S.arm.get(m) || -9) > .3){ S.arm.set(m, t); advDamage(m, 18 + Math.random() * 8, h.x, h.y, 60); } break; } } }
   if (Math.random() < dt * 40){ const a = Math.random() * TAU, rr = S.R * (.3 + Math.random() * .7); ADV.fx.push({k: 'spark', x: h.x + Math.cos(a) * rr, y: h.y + Math.sin(a) * rr, vx: Math.cos(a) * 80, vy: -40, col: Math.random() < .6 ? 'pink' : 'w', t0: t, d: .35, s: 10 + Math.random() * 8, hz: 8}); }
   if (t >= S.next){ S.next += .25; aInit(); snd('atk_bolt'); }
   if (age > S.d) ADV.spin = null;
@@ -4360,7 +4413,7 @@ function advBalls(dt){
     b.x += b.vx * dt; b.y += b.vy * dt; b.dist += Math.hypot(b.vx, b.vy) * dt;
     if (Math.random() < dt * (b.big ? 40 : 22)) ADV.fx.push({k: 'spark', x: b.x, y: b.y, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 40, col: 'pink', t0: t, d: .35, s: b.r * .8, hz: b.hz});
     let end = b.dist > b.max || Math.hypot(b.x, b.y) > WORLD_R + 60, first = null;
-    for (const m of ADV.mons){ if (m.dead) continue; if (Math.hypot(m.x - b.x, (m.y - b.y) * 1.15) < b.r + 30){ first = m; end = true; break; } }
+    for (const m of ADV.mons){ if (m.dead) continue; if (Math.hypot(m.x - b.x, (m.y - b.y) * 1.15) < b.r + 30 + advRad(m)){ first = m; end = true; break; } }
     if (!end) continue;
     ADV.balls.splice(i, 1);
     const R = b.big ? 100 + 90 * b.k : 40, fx = b.x - b.vx * .04, fy = b.y - b.vy * .04;
@@ -4402,7 +4455,7 @@ function advRings(dt){
         rg.pts.push({x, y, t0: t + Math.random() * .07, f: Math.random() < .15 ? 4 : (Math.random() * 4) | 0, rot: Math.random() * 6, s: .7 + Math.random() * .6}); }
       rg.last = rr; }
     let caught = 0;
-    for (const m of ADV.mons){ if (m.dead || rg.hit.has(m)) continue; if (Math.hypot(m.x - rg.x, m.y - rg.y) <= rg.R + 24){ rg.hit.add(m); advDamage(m, 22, rg.x, rg.y, 30); if (!m.dead){ m.pull = t; m.kx = m.ky = 0; caught++; } } }
+    for (const m of ADV.mons){ if (m.dead || rg.hit.has(m)) continue; if (Math.hypot(m.x - rg.x, m.y - rg.y) <= rg.R + 24 + advRad(m)){ rg.hit.add(m); advDamage(m, 22, rg.x, rg.y, 30); if (!m.dead && !m.boss){ m.pull = t; m.kx = m.ky = 0; caught++; } } }
     if (caught){ aInit(); snd('pop', 9); }
     if (u < 1) for (let q = 0; q < 4; q++){ const a = Math.random() * TAU; ADV.fx.push({k: 'petal', x: rg.x + Math.cos(a) * rg.R, y: rg.y + Math.sin(a) * rg.R, vx: Math.cos(a) * 140, vy: Math.sin(a) * 140, t0: t, d: .8, rot: Math.random() * 6}); }
     if (rg.pts.length > 300 && Math.random() < .1) rg.pts = rg.pts.filter(p => t - p.t0 < 1.7);
@@ -4448,7 +4501,7 @@ function advMeteors(dt){
   /* the ground keeps crackling: every few tenths of a second it zaps whoever stands inside */
   for (let i = ADV.fields.length - 1; i >= 0; i--){ const f = ADV.fields[i];
     while (t >= f.next && f.next < f.t0 + f.d){ f.next += .3; f.n++;
-      for (const mo of ADV.mons){ if (mo.dead) continue; if (Math.hypot(mo.x - f.x, (mo.y - f.y) * 1.15) < f.r) advDamage(mo, 16 + Math.random() * 10, mo.x + (Math.random() - .5) * 10, mo.y - 4, 20); }
+      for (const mo of ADV.mons){ if (mo.dead) continue; if (Math.hypot(mo.x - f.x, (mo.y - f.y) * 1.15) < f.r + advRad(mo)) advDamage(mo, 16 + Math.random() * 10, mo.x + (Math.random() - .5) * 10, mo.y - 4, 20); }
       for (let q = 0; q < 3; q++){ const a = Math.random() * TAU, rr = f.r * Math.sqrt(Math.random()) * .9; ADV.fx.push({k: 'zap', x: f.x + Math.cos(a) * rr, y: f.y + Math.sin(a) * rr, t0: t, d: .18, seed: (Math.random() * 1e6) | 0}); }
       if (f.n % 3 === 1){ aInit(); snd('atk_bolt'); } }
     if (t > f.t0 + f.d + .5) ADV.fields.splice(i, 1); }
@@ -4480,11 +4533,12 @@ function advDraw(){
   advDrawMark(g, SX, SY, z, t);
   for (const s of ADV.storms) advDrawStormGround(g, s, SX, SY, z, t);
   for (const f of ADV.fields) advDrawField(g, f, SX, SY, z, t);
+  for (const b of ADV.beacons) advDrawBeaconGround(g, b, SX, SY, z, t);
   advDrawSpinGround(g, SX, SY, z, t);
   for (const m of ADV.meteors) advDrawMeteorGround(g, m, SX, SY, z, t);
   const items = [];
   for (const p of M.props){ const S = PROPS[p.k], hw = S.h * 1.2; if (p.x + hw < x0 || p.x - hw > x1 || p.y - 40 > y1 || p.y + S.h * 1.6 < y0) continue; items.push({y: p.y + (S.flat ? -200 : 0), p}); }
-  for (const m of ADV.mons){ if (m.dead || m.x < x0 - 80 || m.x > x1 + 80 || m.y < y0 - 40 || m.y > y1 + 160) continue; items.push({y: m.y, m}); }
+  for (const m of ADV.mons){ const mg = m.boss ? 420 : 80; if (m.dead || m.x < x0 - mg || m.x > x1 + mg || m.y < y0 - 40 || m.y > y1 + mg * 2) continue; items.push({y: m.y, m}); }
   items.push({y: ADV.hero.y, hero: true});
   items.sort((a, b) => a.y - b.y);
   for (const it of items){ const o = it.p || it.m || ADV.hero, X = SX(o.x), Y = SY(o.y);
@@ -4513,6 +4567,8 @@ function advDraw(){
   for (const b of ADV.balls) advDrawOrb(g, SX(b.x), SY(b.y) - b.hz * z, b.r * z, t, 1);
   for (const m of ADV.meteors) advDrawMeteor(g, m, SX, SY, z, t);
   advDrawSpinAir(g, SX, SY, z, t);
+  for (const b of ADV.beacons) advDrawBeacon(g, b, SX, SY, z, t);
+  advDrawStars(g, SX, SY, z, t);
   if (ADV.hero.charge){ const k = Math.min(1, (t - ADV.hero.charge.t0) / 1.2), w = advWand(); advDrawOrb(g, SX(w.x), SY(w.y) - w.hz * z, (10 + 30 * k) * z, t, .6 + .4 * k); }
   /* sparks, blasts, defeat puffs */
   for (const f of ADV.fx){ const k = (t - f.t0) / f.d; if (k < 0 || k > 1) continue;
@@ -4542,6 +4598,7 @@ function advDraw(){
   g.save(); for (const p of ADV.petals){ g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = 'rgba(255,186,216,.9)'; g.beginPath(); g.ellipse(0, 0, p.r * 1.4, p.r * .75, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,230,240,.7)'; g.beginPath(); g.ellipse(-p.r * .3, -p.r * .15, p.r * .5, p.r * .25, 0, 0, TAU); g.fill(); g.setTransform(dpr, 0, 0, dpr, 0, 0); } g.restore();
   if (ADV.vig) g.drawImage(ADV.vig, 0, 0, W, H);
   if (ADV.dark > .01){ g.fillStyle = `rgba(14,0,34,${.4 * ADV.dark})`; g.fillRect(0, 0, W, H); }
+  if (ADV.ult) advDrawUlt(g, SX, SY, z, t);
   if (ADV.aim) advDrawAim(g, SX, SY, z);
 }
 function advDrawField(g, f, SX, SY, z, t){
@@ -4659,13 +4716,15 @@ function advDrawNums(g, SX, SY, z, t){
 function advProp(g, p, SX, SY, z, t){
   const S = PROPS[p.k], R = ADV_PROP[p.k], im = ADV.img.props; if (!im) return;
   const h = S.h * z, w = h * R[2] / R[3], X = SX(p.x), Y = SY(p.y), hero = ADV.hero;
-  let al = 1; if ((p.k === 'tree' || p.k === 'tree2') && !p.edge){ const dx = hero.x - p.x, dy = hero.y - p.y; if (dy < -6 && dy > -S.h * .9 && Math.abs(dx) < S.h * .38) al = .5; }
+  let al = 1; if ((p.k === 'tree' || p.k === 'tree2') && !p.edge){ const dx = hero.x - p.x, dy = hero.y - p.y; if (dy < -6 && dy > -S.h * .9 && Math.abs(dx) < S.h * .38) al = .5;
+    const B = ADV.boss; if (B){ const bx = B.x - p.x, by = B.y - p.y; if (by < -6 && by > -S.h * 1.1 && Math.abs(bx) < S.h * .5 + 60) al = Math.min(al, .4); } }
   g.save(); g.globalAlpha = al; g.translate(X, Y + (S.flat ? h * .42 : 0)); if (p.flip) g.scale(-1, 1);
   g.drawImage(im, R[0], R[1], R[2], R[3], -w / 2, -h * (S.flat ? 1 : .97), w, h); g.restore();
   if (p.k === 'lantern'){ const r = 46 * z * (1 + .06 * Math.sin(t * 7 + p.x)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .55 + .15 * Math.sin(t * 5 + p.y); g.drawImage(GLW.gold, X - r + (p.flip ? -1 : 1) * 2 * z, Y - h * .56 - r, r * 2, r * 2); g.restore(); }
   else if (p.k === 'crystal'){ const r = 70 * z; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .28 + .16 * Math.sin(t * 1.8 + p.x * .01); g.drawImage(GLW.purple, X - r, Y - h * .5 - r, r * 2, r * 2); g.restore(); }
 }
 function advMon(g, m, SX, SY, z, t){
+  if (m.boss) return advDrawBoss(g, m, SX, SY, z, t);
   const S = SPECIES[m.sp], im = ADV.img.mon; if (!im) return;
   const fr = m.moving ? S.f[Math.floor(m.ph * 2) % 2] : S.f[0], R = ADV_MON[fr], h = S.h * z, w = h * R[2] / R[3];
   const hop = m.moving && !m.pull ? (S.hop ? Math.abs(Math.sin(m.ph * Math.PI)) * 12 : Math.abs(Math.sin(m.ph * Math.PI)) * 2.5) * z : 0;
@@ -4694,6 +4753,7 @@ function advHero(g, SX, SY, z, t, ghost){
   const lean = S ? 0 : h.ax * h.mag * .15 + Math.sin(t * 1.7) * .018;
   if (!ghost){ g.save(); g.translate(X, Yg); g.scale(1, AK * .5); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .3 + .1 * Math.sin(t * 2.1); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 58 * z); gr.addColorStop(0, 'rgba(255,140,200,.8)'); gr.addColorStop(1, 'rgba(255,140,200,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 58 * z, 0, TAU); g.fill(); g.restore(); }
   const im = ADV.img.sak, R = ADV_SAK[view];
+  if (ADV.barrage && !ghost){ const B = ADV.barrage, age = t - B.t0, k = age < B.charge ? .45 + .55 * age / B.charge : Math.min(1, (B.charge + B.d - age) / .4) * .85; advAura(g, X, Y - HERO_H * z * .5, HERO_H * z * .42, HERO_H * z * .62, t, k); }
   if (im){ const hh = HERO_H * z * R[3] / ADV_SAK.front[3], w = hh * R[2] / R[3];
     g.save(); g.translate(X, Y - hh * .5); g.rotate(lean); if (flip) g.scale(-1, 1); g.drawImage(im, R[0], R[1], R[2], R[3], -w / 2, -hh * .5, w, hh);
     if (t - h.cast < .3){ g.globalCompositeOperation = 'lighter'; g.globalAlpha = .35 * (1 - (t - h.cast) / .3); g.drawImage(im, R[0], R[1], R[2], R[3], -w / 2, -hh * .5, w, hh); }
@@ -4760,13 +4820,227 @@ function advInit(){
   orb.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); try { orb.setPointerCapture(e.pointerId); } catch (er) {} advChargeStart(); });
   const fire = e => { e.stopPropagation(); advChargeEnd(); };
   orb.addEventListener('pointerup', fire); orb.addEventListener('pointercancel', fire); orb.addEventListener('lostpointercapture', fire);
+  qs('#ja-books').querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); advBookSet(+b.dataset.b); }));
+  const tb = (id, fn) => qs(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); fn(); const b = qs(id); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); });
+  tb('#ja-t0', advBeacon); tb('#ja-t1', advBarrage); tb('#ja-t3', advUlt);
   qs('#ja-home').addEventListener('click', () => advClose());
   const KM = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down'};
-  addEventListener('keydown', e => { if (!ADV.on) return; if (KM[e.code]){ ADV.keys[KM[e.code]] = true; e.preventDefault(); }
+  addEventListener('keydown', e => { if (!ADV.on) return; if (KM[e.code]){ ADV.keys[KM[e.code]] = true; e.preventDefault(); return; }
+    if (e.code === 'KeyQ' && !e.repeat){ advBookSet(ADV.book === 1 ? 2 : 1); return; }
+    if (ADV.book === 2){ if (e.repeat) return; if (e.code === 'Digit1' || e.code === 'KeyJ') advBeacon(); else if (e.code === 'Digit2' || e.code === 'KeyK') advBarrage(); else if (e.code === 'Digit3' || e.code === 'Digit4' || e.code === 'KeyU') advUlt(); return; }
+    if (false){}
     else if ((e.code === 'Digit1' || e.code === 'KeyJ') && !e.repeat){ if (!ADV.hold0 && !ADV.spin && !(ADV.sk[0] > 0)) ADV.hold0 = {t0: ADV.rt, id: 'key', fired: false}; } else if ((e.code === 'Digit2' || e.code === 'KeyK') && !e.repeat) advChargeStart(); else if (e.code === 'Digit3' || e.code === 'KeyL') advSkill(2); else if ((e.code === 'Digit4' || e.code === 'KeyU') && !e.repeat){ if (ADV.aim) advAimCancel(); else advAimStart(); } else if (e.code === 'Escape') advAimCancel(); });
   addEventListener('keyup', e => { if (KM[e.code]) ADV.keys[KM[e.code]] = false; if ((e.code === 'Digit1' || e.code === 'KeyJ') && ADV.hold0 && ADV.hold0.id === 'key'){ const H0 = ADV.hold0; ADV.hold0 = null; qs('#ja-sk0').style.setProperty('--ch', '0deg'); if (!H0.fired) advSkill(0); } if (ADV.on && (e.code === 'Digit2' || e.code === 'KeyK')) advChargeEnd(); });
   addEventListener('resize', () => { if (ADV.on) advResize(); });
   document.addEventListener('visibilitychange', () => { ADV.last = performance.now(); });
+}
+
+/* ===================== progression: kill monsters → the boss comes ===================== */
+function advNeed(stage){ return 20 + stage * 5; }
+function advBanner(small, big, ms){
+  const ban = qs('#ja-banner'); ban.querySelector('small').textContent = small; ban.querySelector('b').textContent = big;
+  ban.hidden = false; ban.classList.remove('go'); void ban.offsetWidth; ban.classList.add('go'); clearTimeout(ADV.banT); ADV.banT = setTimeout(() => { ban.hidden = true; }, ms || 3200);
+}
+function advBossUI(){
+  const el = qs('#ja-boss'), B = ADV.boss; if (!el) return;
+  el.classList.toggle('fight', !!B);
+  if (B){ const k = Math.max(0, B.hp) / B.maxhp; qs('#ja-bname').textContent = SPECIES.boss.name; qs('#ja-bfill').style.width = (k * 100).toFixed(1) + '%'; qs('#ja-bcount').textContent = Math.ceil(k * 100) + '%'; }
+  else { qs('#ja-bname').textContent = 'Stage ' + ADV.stage + ' · Boss'; qs('#ja-bfill').style.width = (Math.min(1, ADV.kills / ADV.need) * 100).toFixed(1) + '%'; qs('#ja-bcount').textContent = ADV.kills + '/' + ADV.need; }
+}
+function advKill(m){
+  if (ADV.boss) return;
+  ADV.kills++; if (ADV.kills >= ADV.need) advBossSpawn(); advBossUI();
+}
+function advNewMon(sp, x, y){
+  return {sp, x, y, hx: x, hy: y, tx: x, ty: y, st: 'idle', wait: .5, dir: Math.random() < .5 ? 1 : -1, ph: Math.random(), alertT: -9, seen: -99, hit: -9, hp: SPECIES[sp].hp, kx: 0, ky: 0, dead: 0, born: ADV.t, pull: 0, shown: -9, stack: 0, stackT: -9};
+}
+function advBossSpawn(){
+  /* above her on screen — the view reaches farthest that way — or the nearest free direction to it */
+  const h = ADV.hero, t = ADV.t; let x = h.x, y = h.y;
+  let best = null;   /* the screen is tall: up to 470 above/below her, at most 300 to the side; pick the most open spot */
+  for (const d of [1, .8, 1.15]) for (let k = 0; k < 16; k++){ const a = -Math.PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .4, cx = h.x + Math.cos(a) * 300 * d, cy = h.y + Math.sin(a) * 470 * d;
+    if (Math.hypot(cx, cy) > WORLD_R - 280) continue;
+    const n = ADV.map.props.reduce((c, p) => c + (p.col && Math.hypot(p.x - cx, (p.y - cy) * 1.25) < p.r + 190 ? 1 : 0), 0), sc = n * 10 + k * .5 + Math.abs(d - 1) * 4;
+    if (!best || sc < best.sc) best = {x: cx, y: cy, sc}; }
+  if (best){ x = best.x; y = best.y; } else { x = h.x * .85; y = h.y * .85; }
+  const S = SPECIES.boss, hp = Math.round(S.hp * (1 + .45 * (ADV.stage - 1))), m = advNewMon('boss', x, y);
+  Object.assign(m, {boss: true, hp, maxhp: hp, born: t, next: t + 2.8, spawnT: -9});
+  ADV.mons.push(m); ADV.boss = m; ADV.shake = {t0: ADV.rt, d: .6, a: 6};
+  for (let q = 0; q < 34; q++){ const a = Math.random() * TAU, v = 80 + Math.random() * 260; ADV.fx.push({k: q % 2 ? 'petal' : 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6 - 60, col: q % 3 ? 'pink' : 'w', t0: t, d: .7 + Math.random() * .5, s: 12 + Math.random() * 12, hz: 20, rot: Math.random() * 6}); }
+  ADV.fx.push({k: 'shock', x, y, r: 320, t0: t, d: .7});
+  advBanner('Stage ' + ADV.stage + ' boss', S.name); aInit(); snd('ult'); advBossUI();
+}
+function advBossStep(m, dt){
+  const t = ADV.t; if (t - m.born < 1.3) return;
+  if (t < m.next) return;
+  m.next = t + Math.max(2.3, 3.4 - .25 * (ADV.stage - 1)); m.spawnT = t;
+  const alive = ADV.mons.filter(o => o.minion && !o.dead).length, n = Math.min(3, 12 - alive);
+  for (let i = 0; i < n; i++){ const a = Math.PI / 2 + (Math.random() - .5) * 2.6, d = 130 + Math.random() * 70, sp = ['slime', 'slime', 'mush', 'bomb'][(Math.random() * 4) | 0];
+    const o = advNewMon(sp, m.x + Math.cos(a) * d, m.y + Math.sin(a) * d * .7); o.minion = true; o.kx = Math.cos(a) * 240; o.ky = Math.sin(a) * 180; o.seen = t; ADV.mons.push(o);
+    for (let q = 0; q < 6; q++) ADV.fx.push({k: 'spark', x: o.x, y: o.y, vx: (Math.random() - .5) * 120, vy: -40 - Math.random() * 80, col: 'pink', t0: t, d: .45, s: 10 + Math.random() * 8, hz: 30}); }
+  if (n){ aInit(); snd('pop', 4); }
+}
+function advBossDie(m){
+  const t = ADV.t; m.dead = t; m.gone = true; ADV.boss = null;
+  for (let q = 0; q < 60; q++){ const a = Math.random() * TAU, v = 90 + Math.random() * 380; ADV.fx.push({k: q % 3 ? 'petal' : 'spark', x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6 - 90, col: q % 2 ? 'pink' : 'w', t0: t, d: .8 + Math.random() * .6, s: 14 + Math.random() * 16, hz: 120 + Math.random() * 120, rot: Math.random() * 6}); }
+  ADV.fx.push({k: 'boom', x: m.x, y: m.y, r: 240, t0: t, d: 1, hz: 150, big: true}, {k: 'shock', x: m.x, y: m.y, r: 420, t0: t, d: .8}, {k: 'shock', x: m.x, y: m.y, r: 260, t0: t + .12, d: .6}, {k: 'pillar', x: m.x, y: m.y, t0: t, d: .45});
+  ADV.shake = {t0: ADV.rt, d: .6, a: 9};
+  ADV.stage++; ADV.kills = 0; ADV.need = advNeed(ADV.stage);
+  advBanner('Boss defeated!', 'Stage ' + ADV.stage, 3400); aInit(); snd('ult_hit'); snd('combo', 8); advBossUI();
+}
+function advDrawBoss(g, m, SX, SY, z, t){
+  const S = SPECIES.boss, im = ADV.img.boss, spawning = t - m.spawnT < .9, R = ADV_BOSS[spawning ? 'boss1' : 'boss0'], R0 = ADV_BOSS.boss0;
+  const h = S.h * z * R[3] / R0[3], w = h * R[2] / R[3], X = SX(m.x), Y = SY(m.y), rise = Math.min(1, (t - m.born) / 1.3), e = 1 - Math.pow(1 - rise, 3);
+  g.save(); g.translate(X, Y); g.scale(1, AK * .55); const gr = g.createRadialGradient(0, 0, 0, 0, 0, S.rad * 1.6 * z); gr.addColorStop(0, `rgba(255,110,200,${.42 + .12 * Math.sin(t * 3)})`); gr.addColorStop(1, 'rgba(255,110,200,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, S.rad * 1.6 * z, 0, TAU); g.fill(); g.restore();
+  if (!im) return;
+  g.save(); if (rise < 1){ g.beginPath(); g.rect(X - w, Y - h * 1.6, w * 2, h * 1.6 + 6 * z); g.clip(); }
+  const sh = t - m.hit < .16 ? Math.sin((t - m.hit) * 80) * 2.5 * z : 0, top = Y - h * .97 + (1 - e) * h;
+  g.drawImage(im, R[0], R[1], R[2], R[3], X - w / 2 + sh, top, w, h);
+  if (t - m.hit < .12){ g.globalCompositeOperation = 'lighter'; g.globalAlpha = .35 * (1 - (t - m.hit) / .12); g.drawImage(im, R[0], R[1], R[2], R[3], X - w / 2 + sh, top, w, h); }
+  g.restore();
+}
+
+/* ===================== skill book 2 ===================== */
+function advBookSet(b){
+  if (ADV.book === b) return; ADV.book = b; advAimCancel();
+  if (ADV.hero && ADV.hero.charge){ ADV.hero.charge = null; qs('#ja-sk1').classList.remove('charging', 'full'); }
+  ADV.hold0 = null; qs('#ja-sk0').classList.remove('holding');
+  qs('#ja-skills1').hidden = b !== 1; qs('#ja-skills2').hidden = b !== 2;
+  qs('#ja-books').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.b === b));
+  advB2UI(); [0, 1, 2, 3].forEach(advSkUI);
+}
+function advB2UI(){
+  const b0 = qs('#ja-t0'), b1 = qs('#ja-t1'), b3 = qs('#ja-t3'); if (!b0) return;
+  const f0 = ADV.bch > 0 ? 0 : Math.min(...ADV.brech) / B2CD[0];
+  b0.style.setProperty('--cd', (Math.min(1, f0) * 360).toFixed(1) + 'deg'); b0.classList.toggle('cool', f0 > 0);
+  b0.querySelectorAll('.ja-pips i').forEach((p, i) => p.classList.toggle('off', i >= ADV.bch));
+  [[b1, 1], [b3, 2]].forEach(([b, k]) => { const f = ADV.b2cd[k] / ADV.b2max[k]; b.style.setProperty('--cd', (Math.min(1, f) * 360).toFixed(1) + 'deg'); b.classList.toggle('cool', f > 0); });
+  b1.classList.toggle('live', !!ADV.barrage);
+}
+/* 1 — the star beacon: set it down where she stands; every 2 seconds it sends two pink stars of light out in drifting curves */
+function advBeacon(){
+  if (!ADV.on || ADV.bch <= 0) return; advAimCancel();
+  const h = ADV.hero, t = ADV.t; ADV.bch--; ADV.brech.push(B2CD[0]);
+  ADV.beacons.push({x: h.x, y: h.y + 4, t0: t, d: 30, next: t + .6, flash: -9});
+  while (ADV.beacons.length > 3){ const o = ADV.beacons.shift(); ADV.fx.push({k: 'boom', x: o.x, y: o.y, r: 50, t0: t, d: .4, hz: 40}); }
+  h.cast = t; aInit(); snd('special'); advB2UI();
+}
+function advStar(x, y, hz, a, o){ ADV.stars.push(Object.assign({x, y, hz, a, sp: 520, curve: 0, t0: ADV.t, life: 1.4, dmg: 45, pierce: 2, hit: new Set(), rot: Math.random() * 6, size: 1}, o)); }
+/* 2 — the star barrage: she powers up in a pink aura, then fires stars non-stop for 8 seconds at the closest monsters */
+function advBarrage(){
+  if (!ADV.on || ADV.b2cd[1] > 0 || ADV.barrage) return; advAimCancel();
+  const t = ADV.t; ADV.barrage = {t0: t, charge: .9, d: 8, next: t + .9, n: 0};
+  ADV.b2cd[1] = ADV.b2max[1] = B2CD[1]; ADV.hero.cast = t; advB2UI(); aInit(); snd('special');
+}
+/* ult — star rain: a cut-in of her dashing across, then pink stars of David fall all over the screen */
+function advUlt(){
+  if (!ADV.on || ADV.b2cd[2] > 0 || ADV.ult) return; advAimCancel();
+  ADV.ult = {phase: 'cut', rt0: ADV.rt, n: 0, max: 46, next: 0, drops: []};
+  ADV.b2cd[2] = ADV.b2max[2] = B2CD[2]; ADV.hero.cast = ADV.t; advB2UI();
+  const c = qs('#ja-cut'); c.hidden = false; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); clearTimeout(ADV.cutT); ADV.cutT = setTimeout(() => { c.hidden = true; c.classList.remove('go'); }, 1150);
+  aInit(); snd('ult');
+}
+function advB2Step(dt){
+  const t = ADV.t, h = ADV.hero;
+  for (let k = 1; k < 3; k++) if (ADV.b2cd[k] > 0) ADV.b2cd[k] = Math.max(0, ADV.b2cd[k] - dt);
+  if (ADV.brech.length) ADV.brech = ADV.brech.map(v => v - dt).filter(v => { if (v <= 0){ ADV.bch = Math.min(3, ADV.bch + 1); return false; } return true; });
+  /* beacons */
+  for (let i = ADV.beacons.length - 1; i >= 0; i--){ const b = ADV.beacons[i];
+    if (t - b.t0 > b.d){ ADV.beacons.splice(i, 1); ADV.fx.push({k: 'boom', x: b.x, y: b.y, r: 50, t0: t, d: .4, hz: 40}); continue; }
+    if (t >= b.next){ b.next += 2; b.flash = t; for (let q = 0; q < 2; q++) advStar(b.x, b.y, 62, Math.random() * TAU, {curve: (Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * 1.1), sp: 470 + Math.random() * 130, life: 1.7, dmg: 48, pierce: 3}); if (Math.random() < .5){ aInit(); snd('atk_magic'); } } }
+  /* barrage */
+  const B = ADV.barrage;
+  if (B){ const age = t - B.t0;
+    if (age > B.charge + B.d) ADV.barrage = null;
+    else if (age < B.charge){ if (Math.random() < dt * 40){ const a = Math.random() * TAU; ADV.fx.push({k: 'spark', x: h.x + Math.cos(a) * 40, y: h.y + Math.sin(a) * 20, vx: -Math.cos(a) * 20, vy: -90 - Math.random() * 90, col: Math.random() < .7 ? 'pink' : 'w', t0: t, d: .5, s: 8 + Math.random() * 8, hz: 10}); } }
+    else while (t >= B.next){ B.next += .07; B.n++;
+      const w = advWand(), near = ADV.mons.filter(m => !m.dead && Math.hypot(m.x - h.x, m.y - h.y) < 760).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y)).slice(0, 3);
+      const tg = near[(Math.random() * near.length) | 0]; let a = tg ? Math.atan2(tg.y - w.y, tg.x - w.x) : Math.atan2(h.ay, h.ax); a += (Math.random() - .5) * .35;
+      advStar(w.x, w.y, w.hz, a, {sp: 900, life: .95, dmg: 18, pierce: 1, size: .72, curve: (Math.random() - .5) * .5});
+      if (B.n % 4 === 1){ aInit(); snd('atk_magic'); } } }
+  /* stars in flight */
+  for (let i = ADV.stars.length - 1; i >= 0; i--){ const s = ADV.stars[i];
+    s.a += s.curve * dt; s.x += Math.cos(s.a) * s.sp * dt; s.y += Math.sin(s.a) * s.sp * dt; s.rot += dt * 8;
+    let gone = t - s.t0 > s.life || Math.hypot(s.x, s.y) > WORLD_R + 80;
+    if (!gone) for (const m of ADV.mons){ if (m.dead || s.hit.has(m)) continue; if (Math.hypot(m.x - s.x, (m.y - s.y) * 1.15) < 34 + advRad(m)){ s.hit.add(m); advDamage(m, s.dmg, s.x - Math.cos(s.a) * 10, s.y - Math.sin(s.a) * 10, 70); if (--s.pierce <= 0){ gone = true; break; } } }
+    if (gone){ ADV.stars.splice(i, 1); for (let q = 0; q < 4; q++) ADV.fx.push({k: 'spark', x: s.x, y: s.y, vx: (Math.random() - .5) * 90, vy: (Math.random() - .5) * 60, col: q % 2 ? 'pink' : 'w', t0: t, d: .3, s: 8 * s.size + 4, hz: s.hz}); } }
+  /* ult */
+  const U = ADV.ult;
+  if (U){
+    if (U.phase === 'cut'){ if (ADV.rt - U.rt0 > .95){ U.phase = 'rain'; U.next = t; aInit(); snd('special'); } }
+    else {
+      const z = ADV.z, cx = ADV.cam.x, cy = ADV.cam.y, hw = ADV.W / 2 / z * .9, up = ADV.H * CAM_Y / (z * AK) * .88, dn = ADV.H * (1 - CAM_Y) / (z * AK) * .85;
+      while (U.n < U.max && t >= U.next){ U.n++; U.next += .055;
+        const vis = ADV.mons.filter(m => !m.dead && Math.abs(m.x - cx) < hw && m.y > cy - up && m.y < cy + dn), m = vis.length && Math.random() < .4 ? vis[(Math.random() * vis.length) | 0] : null;
+        U.drops.push({x: m ? m.x + (Math.random() - .5) * 40 : cx + (Math.random() * 2 - 1) * hw, y: m ? m.y + (Math.random() - .5) * 30 : cy - up + Math.random() * (up + dn), t0: t, fall: .3, hit: false, rot: (Math.random() - .5) * .5, s: .85 + Math.random() * .4}); }
+      for (const d of U.drops) if (!d.hit && t - d.t0 >= d.fall){ d.hit = true; advHitArea(d.x, d.y, 115, 130 + Math.random() * 40, 150);
+        for (let q = 0; q < 6; q++){ const a = Math.random() * TAU, v = 60 + Math.random() * 160; ADV.fx.push({k: 'spark', x: d.x, y: d.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .5 - 60, col: q % 2 ? 'pink' : 'w', t0: t, d: .4, s: 10 + Math.random() * 8, hz: 6}); }
+        if (U.n % 3 === 0){ aInit(); snd('hit'); } }
+      U.drops = U.drops.filter(d => t - d.t0 < d.fall + .7);
+      if (U.n >= U.max && !U.drops.length) ADV.ult = null; } }
+  if (ADV.book === 2) advB2UI();
+}
+/* ---------- drawing for book 2 ---------- */
+function advDrawBeaconGround(g, b, SX, SY, z, t){
+  const age = t - b.t0, a = Math.min(1, age / .25) * Math.min(1, (b.d - age) / .6 + .0001), fl = Math.max(0, 1 - (t - b.flash) / .35); if (a <= 0) return;
+  const X = SX(b.x), Y = SY(b.y), r = 58 * z;
+  g.save(); g.translate(X, Y); g.scale(1, AK); g.globalAlpha = a;
+  const gr = g.createRadialGradient(0, 0, 0, 0, 0, r * 1.6); gr.addColorStop(0, `rgba(255,170,225,${.5 + .3 * fl})`); gr.addColorStop(1, 'rgba(255,120,200,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r * 1.6, 0, TAU); g.fill();
+  g.strokeStyle = '#ff6fc4'; g.lineWidth = 2.6 * z + .6; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
+  g.rotate(t * .8); sakuraPath(g, r * .82); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6 * z + .4; g.stroke();
+  g.restore();
+}
+function advDrawBeacon(g, b, SX, SY, z, t){
+  const age = t - b.t0, a = Math.min(1, age / .25) * Math.min(1, (b.d - age) / .6 + .0001), fl = Math.max(0, 1 - (t - b.flash) / .35); if (a <= 0) return;
+  const X = SX(b.x), Y = SY(b.y) - (62 + 6 * Math.sin(t * 2.4 + b.t0)) * z, r = Math.max(9, 22 * z) * (1 + .25 * fl);
+  g.save(); g.globalAlpha = a;
+  const gb = g.createLinearGradient(X, Y, X, SY(b.y)); gb.addColorStop(0, `rgba(255,190,235,${.55 + .3 * fl})`); gb.addColorStop(1, 'rgba(255,140,210,0)'); g.fillStyle = gb; g.fillRect(X - r * .28, Y, r * .56, SY(b.y) - Y);
+  const gg = g.createRadialGradient(X, Y, 0, X, Y, r * 2.6); gg.addColorStop(0, `rgba(255,150,220,${.6 + .3 * fl})`); gg.addColorStop(1, 'rgba(255,110,200,0)'); g.fillStyle = gg; g.beginPath(); g.arc(X, Y, r * 2.6, 0, TAU); g.fill();
+  g.translate(X, Y); g.rotate(Math.sin(t * 1.3 + b.t0) * .25);
+  twinkle(g, 0, 0, r); g.fillStyle = '#ff8fd3'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.stroke();
+  twinkle(g, 0, 0, r * .45); g.fillStyle = '#fff'; g.fill();
+  g.restore();
+}
+function advDrawStars(g, SX, SY, z, t){
+  for (const s of ADV.stars){ const X = SX(s.x), Y = SY(s.y) - s.hz * z, r = Math.max(6, 15 * z) * s.size, tx = X - Math.cos(s.a) * s.sp * .09 * z, ty = Y - Math.sin(s.a) * s.sp * .09 * z * AK;
+    g.save(); g.lineCap = 'round'; const tr = g.createLinearGradient(tx, ty, X, Y); tr.addColorStop(0, 'rgba(255,120,200,0)'); tr.addColorStop(1, 'rgba(255,150,220,.85)');
+    g.strokeStyle = tr; g.lineWidth = r * 1.1; g.beginPath(); g.moveTo(tx, ty); g.lineTo(X, Y); g.stroke();
+    const gg = g.createRadialGradient(X, Y, 0, X, Y, r * 2.2); gg.addColorStop(0, 'rgba(255,180,230,.8)'); gg.addColorStop(1, 'rgba(255,110,200,0)'); g.fillStyle = gg; g.beginPath(); g.arc(X, Y, r * 2.2, 0, TAU); g.fill();
+    g.translate(X, Y); g.rotate(s.rot); twinkle(g, 0, 0, r); g.fillStyle = '#ffb0de'; g.fill(); twinkle(g, 0, 0, r * .5); g.fillStyle = '#fff'; g.fill();
+    g.restore(); }
+}
+/* a power-up aura like a flame around her, flickering upward */
+function advAura(g, cx, cy, rx, ry, t, k){
+  if (k <= 0) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let L = 0; L < 3; L++){ const sc = 1 + L * .16, al = (.36 - L * .1) * k;
+    g.beginPath();
+    for (let i = 0; i <= 56; i++){ const a = i / 56 * TAU, s = Math.sin(a), up = Math.max(0, -s), n = Math.sin(a * 7 + t * (11 + L * 3)) * .5 + Math.sin(a * 13 - t * 17 + L) * .5;
+      const x = cx + Math.cos(a) * rx * sc * (1 - up * .35), y = cy + s * ry * sc * (1 + up * up * (.45 + .3 * n) + .05 * n);
+      i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.closePath();
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy - ry * .3, ry * sc * 1.5); gr.addColorStop(0, 'rgba(255,170,230,0)'); gr.addColorStop(.55, `rgba(255,120,210,${al * .55})`); gr.addColorStop(1, `rgba(255,80,190,${al})`);
+    g.fillStyle = gr; g.fill(); }
+  g.restore();
+}
+/* a star of David: two interlaced triangles */
+function hexagram(g, x, y, r, rot){
+  g.beginPath();
+  for (let k = 0; k < 2; k++){ for (let i = 0; i < 3; i++){ const a = rot - Math.PI / 2 + k * Math.PI / 3 + i * TAU / 3, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
+}
+function advDrawUlt(g, SX, SY, z, t){
+  const U = ADV.ult; if (!U || U.phase !== 'rain') return;
+  for (const d of U.drops){ const age = t - d.t0, X = SX(d.x), Yg = SY(d.y), r = Math.max(22, 56 * z) * d.s;
+    if (age < d.fall){ const k = age / d.fall, Y = Yg - (1 - k * k) * 640 * z;
+      g.save(); const st = g.createLinearGradient(X, Y - 150, X, Y); st.addColorStop(0, 'rgba(255,140,210,0)'); st.addColorStop(1, 'rgba(255,180,230,.8)'); g.fillStyle = st; g.fillRect(X - r * .22, Y - 150, r * .44, 150);
+      const gg = g.createRadialGradient(X, Y, 0, X, Y, r * 1.9); gg.addColorStop(0, 'rgba(255,190,235,.75)'); gg.addColorStop(1, 'rgba(255,110,200,0)'); g.fillStyle = gg; g.beginPath(); g.arc(X, Y, r * 1.9, 0, TAU); g.fill();
+      hexagram(g, X, Y, r, d.rot); g.fillStyle = 'rgba(255,175,225,.55)'; g.fill(); g.lineJoin = 'round'; g.strokeStyle = '#ff4fb0'; g.lineWidth = 3.4; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
+      g.restore(); }
+    else { const k = (age - d.fall) / .7, a = 1 - k;
+      g.save(); g.globalAlpha = a; const fr = r * (1.2 + 1.4 * k); const gf = g.createRadialGradient(X, Yg, 0, X, Yg, fr); gf.addColorStop(0, `rgba(255,240,250,${.9 * (1 - k)})`); gf.addColorStop(.4, 'rgba(255,130,210,.55)'); gf.addColorStop(1, 'rgba(255,100,200,0)');
+      g.translate(X, Yg); g.scale(1, .5); g.fillStyle = gf; g.beginPath(); g.arc(0, 0, fr, 0, TAU); g.fill();
+      hexagram(g, 0, 0, r * (1 + 1.2 * k), d.rot); g.strokeStyle = '#ff6fc4'; g.lineWidth = 3; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 1.2; g.stroke();
+      g.restore(); } }
 }
 
 return JR;
