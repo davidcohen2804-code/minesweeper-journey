@@ -5,7 +5,7 @@ Areas are in `CLAUDE.md`: Yochai — the Minesweeper game itself; David — Hero
 
 | Team | Working on | Main files | Since |
 |---|---|---|---|
-| David + Claude | Hero Adventure: boss stages, skill book 2 (beacon, barrage, star-rain ult), wider camera | `src/journey/j11.js`, `#ja` parts of `jr.html` / `jr.css`, `img/adv_boss.webp`, `img/adv_sakura_cut.webp` | 2026-12-03 |
+| David + Claude | Hero Adventure: living map (petals, butterflies, wind, ground marks, light, depth and shadows for effects) | `src/journey/j11.js` | 2026-12-03 |
 | Yochai + Claude | — | — | — |
 
 ## Requests between the teams
